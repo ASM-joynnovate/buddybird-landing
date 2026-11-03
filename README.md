@@ -56,9 +56,9 @@ https://apps.apple.com/app/id6783652711
 
 `/kr/`이나 `/us/`를 끼우면 그 지역 스토어로 고정되어, 다른 지역 계정 사용자는 설치할 수 없는 페이지를 보게 된다. 지역 코드를 빼면 Apple이 방문자 계정 지역의 스토어로 라우팅한다.
 
-Google Play는 `hl` 파라미터가 페이지 언어를 정한다. 언어가 분명한 랜딩(`/ko/`, `/en/`, `/ja/`, `/ru/`, `/es/`, `/zh-tw/`, `/zh-cn/`, `/th/`, `/bn/`, `/hi/`, `/vi/`)에서는 해당 언어를 붙이고, 언어를 알 수 없는 `/dl/`에서는 붙이지 않아 기기 언어를 따르게 한다.
+Google Play는 `hl` 파라미터가 페이지 언어를 정한다. 랜딩의 버튼은 `/dl`을 거치며, 최종 Google Play 주소에 `hl`을 붙이지 않아 기기 언어를 따른다.
 
-링크가 들어 있는 곳은 언어별 랜딩의 하단 CTA와 `<head>`의 JSON-LD `downloadUrl`, 그리고 `dl/index.html`이다. 앱 ID가 바뀌면 세 곳을 함께 고쳐야 한다.
+스토어 직접 링크는 언어별 랜딩의 `<head>`에 있는 JSON-LD `downloadUrl`과 `dl/index.html`에 있다. 앱 ID가 바뀌면 두 곳을 함께 고쳐야 한다.
 
 ### `/dl/` 진입점
 
@@ -74,6 +74,10 @@ QR 코드는 URL 문자열 하나만 담을 수 있어 iOS·Android를 코드 �
 
 ### `/dl/` 유입 집계
 
+전체 11개 언어 랜딩의 App Store·Google Play 버튼은 `https://buddybird.xyz/dl?src=landing`, 상단 시작 버튼은 `https://buddybird.xyz/dl?src=landig_free`로 연결한다. `landig_free`는 사용하는 식별값의 정확한 철자다. 모바일에서는 기기에 맞는 스토어로 이동하고 데스크톱에서는 스토어 선택 화면을 보여준다.
+
+`/dl`은 쿼리를 포함한 현재 URL을 GA4에 전송한다. 수신된 데이터는 **페이지 위치** 또는 **페이지 경로 + 쿼리 문자열**에서 `src=landing`과 `src=landig_free`로 구분한다. 이 값은 다운로드 페이지 방문을 구분하며 설치 완료를 뜻하지 않는다. `src`가 세션 소스에 자동으로 매핑되는 것은 아니다.
+
 QR로 몇 명이 들어왔는지는 GA4에서 본다. 랜딩과 같은 속성(`G-7KBZ20F3C5`)의 `page_view` 이벤트이므로 **보고서 → 페이지 및 화면**에서 경로 `/dl/`로 찾으면 되고, `platform` 이벤트 파라미터에 `ios`·`android`·`desktop`이 들어가 OS별로도 갈린다.
 
 다른 페이지처럼 `analytics.js`를 붙이지 않은 이유가 있다. 모바일에서는 리다이렉트가 먼저 일어나 Firebase 모듈을 받아오는 동안 이미 페이지를 떠나므로 이벤트가 나가지 않는다. 그래서 라이브러리 없이 `navigator.sendBeacon`으로 GA4에 직접 쏜다. 큐에 넣는 즉시 리턴하고 언로드 중에도 전송이 보장되므로 이동이 늦어지지 않는다.
@@ -81,6 +85,21 @@ QR로 몇 명이 들어왔는지는 GA4에서 본다. 랜딩과 같은 속성(`G
 `platform` 을 GA4 보고서에서 차원으로 쓰려면 **관리 → 맞춤 정의**에서 이벤트 매개변수 `platform` 을 맞춤 측정기준으로 한 번 등록해야 한다. 등록하지 않아도 실시간 보고서에서는 보인다.
 
 집계에 쓰는 `/g/collect` 는 gtag.js 가 내부적으로 쓰는 엔드포인트다. API secret이 필요 없는 대신 공식 문서에 없는 경로라서, GA4에서 `/dl/` 수치가 갑자기 0이 되면 이 호출부터 확인한다.
+
+### 랜딩 캠페인의 스토어 다운로드 집계
+
+`src=landing`과 `src=landig_free`는 자동 이동 및 스토어 선택 버튼에서 각각 같은 캠페인 이름으로 전달한다. 다른 `src`와 태그 없는 QR의 스토어 링크는 기존대로 유지한다.
+
+- iOS: `https://apps.apple.com/app/apple-store/id6783652711?pt=129074287&ct=landing&mt=8`
+- Android: `https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&referrer=utm_source%3Dlanding%26utm_medium%3Dreferral%26utm_campaign%3Dlanding`
+
+시작 버튼은 위 주소의 캠페인 값 `landing`을 `landig_free`로 사용한다. Apple provider token은 제공받은 `129074287`을 사용한다.
+
+다운로드 성과는 App Store Connect의 캠페인과 Play Console의 UTM source/campaign에서 확인한다. 웹 GA에 설치 완료가 자동 전송되는 구성은 아니다. Apple은 링크 사용 후 24시간 이내 최초 다운로드를 귀속하며, 캠페인별 최초 다운로드 사용자가 5명 이상이어야 데이터를 표시한다.
+
+공식 문서: [Apple 캠페인 링크](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links), [Play Console 획득 분석](https://support.google.com/googleplay/android-developer/answer/9859173).
+
+`node scripts/check-download-links.cjs`로 캠페인 값, 자동 이동, 스토어 선택 버튼, 기존 QR 동작을 네트워크 없이 검증한다. 실제 스토어 집계는 배포 후 확인해야 한다.
 
 ### QR 코드
 
