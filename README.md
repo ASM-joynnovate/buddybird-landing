@@ -56,9 +56,9 @@ https://apps.apple.com/app/id6783652711
 
 `/kr/`이나 `/us/`를 끼우면 그 지역 스토어로 고정되어, 다른 지역 계정 사용자는 설치할 수 없는 페이지를 보게 된다. 지역 코드를 빼면 Apple이 방문자 계정 지역의 스토어로 라우팅한다.
 
-Google Play는 `hl` 파라미터가 페이지 언어를 정한다. 언어가 분명한 랜딩(`/ko/`, `/en/`, `/ja/`, `/ru/`, `/es/`, `/zh-tw/`, `/zh-cn/`, `/th/`, `/bn/`, `/hi/`, `/vi/`)에서는 해당 언어를 붙이고, 언어를 알 수 없는 `/dl/`에서는 붙이지 않아 기기 언어를 따르게 한다.
+Google Play는 `hl` 파라미터가 페이지 언어를 정한다. 랜딩의 버튼은 `/dl`을 거치며, 최종 Google Play 주소에 `hl`을 붙이지 않아 기기 언어를 따른다.
 
-링크가 들어 있는 곳은 언어별 랜딩의 하단 CTA와 `<head>`의 JSON-LD `downloadUrl`, 그리고 `dl/index.html`이다. 앱 ID가 바뀌면 세 곳을 함께 고쳐야 한다.
+스토어 직접 링크는 언어별 랜딩의 `<head>`에 있는 JSON-LD `downloadUrl`과 `dl/index.html`에 있다. 앱 ID가 바뀌면 두 곳을 함께 고쳐야 한다.
 
 ### `/dl/` 진입점
 
@@ -73,6 +73,10 @@ QR 코드는 URL 문자열 하나만 담을 수 있어 iOS·Android를 코드 �
 `noindex`라 검색 색인과 `sitemap.xml`에 넣지 않는다.
 
 ### `/dl/` 유입 집계
+
+전체 11개 언어 랜딩의 App Store·Google Play 버튼은 `https://buddybird.xyz/dl?src=landing`, 상단 시작 버튼은 `https://buddybird.xyz/dl?src=landig_free`로 연결한다. `landig_free`는 사용하는 식별값의 정확한 철자다. 모바일에서는 기기에 맞는 스토어로 이동하고 데스크톱에서는 스토어 선택 화면을 보여준다.
+
+`/dl`은 쿼리를 포함한 현재 URL을 GA4에 전송한다. 수신된 데이터는 **페이지 위치** 또는 **페이지 경로 + 쿼리 문자열**에서 `src=landing`과 `src=landig_free`로 구분한다. 이 값은 다운로드 페이지 방문을 구분하며 설치 완료를 뜻하지 않는다. `src`가 세션 소스에 자동으로 매핑되는 것은 아니다.
 
 QR로 몇 명이 들어왔는지는 GA4에서 본다. 랜딩과 같은 속성(`G-7KBZ20F3C5`)의 `page_view` 이벤트이므로 **보고서 → 페이지 및 화면**에서 경로 `/dl/`로 찾으면 되고, `platform` 이벤트 파라미터에 `ios`·`android`·`desktop`이 들어가 OS별로도 갈린다.
 
