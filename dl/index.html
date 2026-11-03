@@ -20,19 +20,20 @@
   // hl 미지정 — Play가 기기 언어를 따른다.
   var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.joynnovate.buddybird';
 
-  var source = new URLSearchParams(location.search).get('src');
-  if (source === 'landing' || source === 'landig_free') {
+  // 채널 식별값. marketing-pipeline 의 channel-urls.yaml 에 적힌 src 가 그대로 온다.
+  // 등록 목록과 대조하지 않고 형식만 본다 — 캠페인 URL은 src 하나로 정해지므로, 새 채널을
+  // 열 때 이 페이지를 다시 배포하지 않아도 되고 예전에 뿌린 src 도 끊기지 않는다.
+  // 40자는 App Store ct 의 길이 상한이다. 대소문자는 채널 구분에 쓰이므로 바꾸지 않는다.
+  var rawSource = new URLSearchParams(location.search).get('src');
+  var source = rawSource && /^[A-Za-z0-9_-]{1,40}$/.test(rawSource) ? rawSource : null;
+  var sourceStatus = !rawSource ? 'none' : source ? 'valid' : 'invalid';
+  if (source) {
     APP_STORE = 'https://apps.apple.com/app/apple-store/id6783652711' +
-      '?pt=129074287&ct=' + encodeURIComponent(source) + '&mt=8';
+      '?pt=129074287&ct=' + source + '&mt=8';
     PLAY_STORE += '&referrer=' + encodeURIComponent(
       'utm_source=' + source + '&utm_medium=referral&utm_campaign=' + source
     );
   }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    document.querySelector('[data-store="ios"]').href = APP_STORE;
-    document.querySelector('[data-store="android"]').href = PLAY_STORE;
-  });
 
   // 랜딩과 같은 GA4 속성. 클라이언트에 노출되도록 설계된 공개 값이다.
   var MEASUREMENT_ID = 'G-7KBZ20F3C5';
@@ -43,30 +44,62 @@
   var isAndroid = /Android/.test(ua);
   var platform = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
 
-  // QR 유입 1건을 GA4에 알린다. gtag.js 를 불러 기다리면 그 사이 페이지를 떠나
+  // 랜딩의 consent.js 와 같은 기준이다. 동의가 필요한 지역인데 랜딩에서 허용한 적이 없으면
+  // 집계하지 않는다. 같은 도메인이라 랜딩에서 저장한 선택을 그대로 읽는다.
+  var CONSENT_ZONES = ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik',
+    'Atlantic/Faroe', 'Asia/Nicosia', 'Asia/Famagusta'];
+  function analyticsAllowed() {
+    var tz;
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {
+      tz = null;
+    }
+    if (tz !== null && tz.indexOf('Europe/') !== 0 && CONSENT_ZONES.indexOf(tz) === -1) return true;
+    try { return localStorage.getItem('bb-consent') === 'granted'; } catch (e) { return false; }
+  }
+
+  var cid;
+  try {
+    // 랜딩을 이미 방문했다면 gtag 가 심은 _ga 쿠키의 client id 를 이어 쓴다.
+    var m = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
+    cid = m && m[1];
+  } catch (e) {}
+  // 쿠키가 없으면 방문마다 새 값이 된다. 그래서 /dl 수치는 고유 사용자가 아니라 방문 수다.
+  cid = cid || Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
+  var tracking = !!navigator.sendBeacon && analyticsAllowed();
+
+  // GA4에 이벤트 1건을 보낸다. gtag.js 를 불러 기다리면 그 사이 페이지를 떠나
   // 집계가 비므로, 라이브러리 없이 sendBeacon 으로 직접 쏜다. sendBeacon 은 큐에
   // 넣는 즉시 리턴하고 언로드 중에도 전송을 보장하므로 이동이 늦어지지 않는다.
-  function countVisit() {
-    if (!navigator.sendBeacon) return;
-    var cid;
-    try {
-      // 랜딩을 이미 방문했다면 gtag 가 심은 _ga 쿠키의 client id 를 이어 쓴다.
-      var m = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
-      cid = m ? m[1] : Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
-    } catch (e) {
-      cid = Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
-    }
+  function track(name, extra) {
+    if (!tracking) return;
     var q = 'v=2&tid=' + MEASUREMENT_ID +
       '&cid=' + encodeURIComponent(cid) +
-      '&en=page_view' +
+      '&en=' + name +
       '&dl=' + encodeURIComponent(location.href) +
       '&dr=' + encodeURIComponent(document.referrer) +
       '&dt=' + encodeURIComponent(document.title) +
-      '&ep.platform=' + platform;
+      '&ep.platform=' + platform +
+      '&ep.src_status=' + sourceStatus +
+      (source ? '&ep.download_source=' + source : '') +
+      (extra || '');
     try { navigator.sendBeacon('https://www.google-analytics.com/g/collect?' + q); } catch (e) {}
   }
 
-  countVisit();
+  track('page_view');
+
+  // 버튼은 데스크톱과, 자동 이동이 막히는 인앱 브라우저의 진입점이다. 같은 캠페인 URL을 쓰고,
+  // 눌렀을 때 store_click 을 남겨 자동 이동과 직접 선택을 가른다.
+  document.addEventListener('DOMContentLoaded', function () {
+    [['ios', APP_STORE], ['android', PLAY_STORE]].forEach(function (pair) {
+      var link = document.querySelector('[data-store="' + pair[0] + '"]');
+      link.href = pair[1];
+      link.addEventListener('click', function () {
+        track('store_click', '&ep.target_store=' + pair[0]);
+      });
+    });
+  });
 
   // 데스크톱은 보내지 않는다 — 스토어 앱이 없으니 아래 두 버튼에서 직접 고르게 둔다.
   // history를 남기지 않아야 뒤로가기가 이 페이지에 갇히지 않는다.

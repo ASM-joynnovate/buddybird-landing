@@ -74,32 +74,52 @@ QR 코드는 URL 문자열 하나만 담을 수 있어 iOS·Android를 코드 �
 
 ### `/dl/` 유입 집계
 
-전체 11개 언어 랜딩의 App Store·Google Play 버튼은 `https://buddybird.xyz/dl?src=landing`, 상단 시작 버튼은 `https://buddybird.xyz/dl?src=landig_free`로 연결한다. `landig_free`는 사용하는 식별값의 정확한 철자다. 모바일에서는 기기에 맞는 스토어로 이동하고 데스크톱에서는 스토어 선택 화면을 보여준다.
+채널별 게시 링크는 `https://buddybird.xyz/dl?src=<src>` 형태다. `src` 값의 기준은 marketing-pipeline의 `channel-urls.yaml`이다. 랜딩의 App Store·Google Play 버튼은 `src=landing`, 상단 시작 버튼은 `src=landig_free`를 쓴다. `landig_free`는 사용하는 식별값의 정확한 철자다.
 
-`/dl`은 쿼리를 포함한 현재 URL을 GA4에 전송한다. 수신된 데이터는 **페이지 위치** 또는 **페이지 경로 + 쿼리 문자열**에서 `src=landing`과 `src=landig_free`로 구분한다. 이 값은 다운로드 페이지 방문을 구분하며 설치 완료를 뜻하지 않는다. `src`가 세션 소스에 자동으로 매핑되는 것은 아니다.
+`/dl`은 `src`를 등록 목록과 대조하지 않고 형식(`^[A-Za-z0-9_-]{1,40}$`)만 검사한다. 캠페인 URL은 `src` 하나로 정해지므로, 새 채널을 열 때 이 페이지를 다시 배포할 필요가 없고 예전에 게시한 `src`도 계속 집계된다. 40자는 App Store `ct`의 길이 상한이다. 대소문자는 채널 구분에 쓰이므로 바꾸지 않는다. 오타 등 미등록 값은 리포트 단계에서 YAML과 대조해 걸러낸다.
 
-QR로 몇 명이 들어왔는지는 GA4에서 본다. 랜딩과 같은 속성(`G-7KBZ20F3C5`)의 `page_view` 이벤트이므로 **보고서 → 페이지 및 화면**에서 경로 `/dl/`로 찾으면 되고, `platform` 이벤트 파라미터에 `ios`·`android`·`desktop`이 들어가 OS별로도 갈린다.
+| `src` | 스토어 주소 | GA `src_status` |
+|---|---|---|
+| 없음 (`/dl/` QR) | 캠페인 없는 기본 주소 | `none` |
+| 형식에 맞음 | 아래 캠페인 주소 | `valid` |
+| 형식에 맞지 않음 | 캠페인 없는 기본 주소 | `invalid` |
 
-다른 페이지처럼 `analytics.js`를 붙이지 않은 이유가 있다. 모바일에서는 리다이렉트가 먼저 일어나 Firebase 모듈을 받아오는 동안 이미 페이지를 떠나므로 이벤트가 나가지 않는다. 그래서 라이브러리 없이 `navigator.sendBeacon`으로 GA4에 직접 쏜다. 큐에 넣는 즉시 리턴하고 언로드 중에도 전송이 보장되므로 이동이 늦어지지 않는다.
-
-`platform` 을 GA4 보고서에서 차원으로 쓰려면 **관리 → 맞춤 정의**에서 이벤트 매개변수 `platform` 을 맞춤 측정기준으로 한 번 등록해야 한다. 등록하지 않아도 실시간 보고서에서는 보인다.
-
-집계에 쓰는 `/g/collect` 는 gtag.js 가 내부적으로 쓰는 엔드포인트다. API secret이 필요 없는 대신 공식 문서에 없는 경로라서, GA4에서 `/dl/` 수치가 갑자기 0이 되면 이 호출부터 확인한다.
-
-### 랜딩 캠페인의 스토어 다운로드 집계
-
-`src=landing`과 `src=landig_free`는 자동 이동 및 스토어 선택 버튼에서 각각 같은 캠페인 이름으로 전달한다. 다른 `src`와 태그 없는 QR의 스토어 링크는 기존대로 유지한다.
+형식에 맞는 `src`의 캠페인 주소(예: `src=landing`):
 
 - iOS: `https://apps.apple.com/app/apple-store/id6783652711?pt=129074287&ct=landing&mt=8`
 - Android: `https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&referrer=utm_source%3Dlanding%26utm_medium%3Dreferral%26utm_campaign%3Dlanding`
 
-시작 버튼은 위 주소의 캠페인 값 `landing`을 `landig_free`로 사용한다. Apple provider token은 제공받은 `129074287`을 사용한다.
+자동 이동과 두 스토어 버튼에 같은 주소를 쓴다. 인스타그램·카카오톡 인앱 브라우저처럼 자동 이동이 막히는 환경에서는 버튼이 진입점이 되기 때문이다. `channel-urls.yaml`의 `ios_url`·`android_url`은 이 규칙으로 만든 값과 같아야 한다. Apple provider token은 제공받은 `129074287`을 사용한다.
 
-다운로드 성과는 App Store Connect의 캠페인과 Play Console의 UTM source/campaign에서 확인한다. 웹 GA에 설치 완료가 자동 전송되는 구성은 아니다. Apple은 링크 사용 후 24시간 이내 최초 다운로드를 귀속하며, 캠페인별 최초 다운로드 사용자가 5명 이상이어야 데이터를 표시한다.
+#### GA4
+
+`/dl`은 랜딩과 같은 속성(`G-7KBZ20F3C5`)에 두 이벤트를 보낸다.
+
+| 이벤트 | 시점 | 매개변수 |
+|---|---|---|
+| `page_view` | `/dl` 진입. 모바일은 진입과 동시에 자동 이동을 시도한다 | `platform`, `src_status`, `download_source` |
+| `store_click` | 스토어 버튼을 직접 누름 (데스크톱, 이동이 막힌 인앱 브라우저) | 위 항목 + `target_store`(`ios`·`android`) |
+
+- `platform`: `ios`·`android`·`desktop`
+- `download_source`: `src`가 형식에 맞을 때만 보낸다
+
+이 매개변수를 보고서 차원으로 쓰려면 **관리 → 맞춤 정의**에서 이벤트 범위 맞춤 측정기준으로 등록해야 한다. 등록하지 않아도 실시간 보고서와 DebugView에서는 보인다. `src`가 GA 세션 소스로 자동 매핑되지는 않는다.
+
+GA 수치는 다운로드 페이지 방문과 버튼 클릭이며 설치 완료가 아니다. 또 `_ga` 쿠키(랜딩 방문 이력)가 없으면 방문마다 새 client id를 만들므로 고유 사용자 수가 아니라 방문 수로 읽는다.
+
+다른 페이지처럼 `analytics.js`를 붙이지 않은 이유가 있다. 모바일에서는 리다이렉트가 먼저 일어나 Firebase 모듈을 받아오는 동안 이미 페이지를 떠나므로 이벤트가 나가지 않는다. 그래서 라이브러리 없이 `navigator.sendBeacon`으로 GA4에 직접 쏜다. 큐에 넣는 즉시 리턴하고 언로드 중에도 전송이 보장되므로 이동이 늦어지지 않는다.
+
+동의 기준은 랜딩의 `consent.js`와 같다. 유럽 등 동의가 필요한 시간대에서는 랜딩에서 쿠키를 허용한 기록(`localStorage`의 `bb-consent=granted`)이 있을 때만 보낸다. 같은 도메인이라 랜딩의 선택을 그대로 읽는다. 스토어 이동과 캠페인 주소는 동의와 무관하게 동작한다. 동의 기준을 바꾸면 `dl/index.html`의 판정도 같이 고친다.
+
+집계에 쓰는 `/g/collect` 는 gtag.js 가 내부적으로 쓰는 엔드포인트다. API secret이 필요 없는 대신 공식 문서에 없는 경로라서, GA4에서 `/dl/` 수치가 갑자기 0이 되면 이 호출부터 확인한다.
+
+#### 스토어 다운로드
+
+다운로드 성과는 App Store Connect의 캠페인과 Play Console의 UTM source/campaign에서 확인한다. Apple은 링크 사용 후 24시간 이내 최초 다운로드를 귀속하며, 캠페인별 최초 다운로드 사용자가 5명 이상이어야 데이터를 표시한다.
 
 공식 문서: [Apple 캠페인 링크](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links), [Play Console 획득 분석](https://support.google.com/googleplay/android-developer/answer/9859173).
 
-`node scripts/check-download-links.cjs`로 캠페인 값, 자동 이동, 스토어 선택 버튼, 기존 QR 동작을 네트워크 없이 검증한다. 실제 스토어 집계는 배포 후 확인해야 한다.
+`scripts/check-download-links.cjs`(CI)가 채널 `src`·형식 오류·`src` 없음 × 기기 4종으로 자동 이동, 버튼 주소, GA 이벤트, 동의 처리를 검사한다.
 
 ### QR 코드
 
