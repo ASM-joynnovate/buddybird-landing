@@ -115,6 +115,7 @@
         <li>Device and usage data: app and installation identifiers, notification tokens, app and OS versions, device model, language, IP address and approximate location, errors and diagnostics. Optional analytics may include consented usage events, screen interactions and advertising identifiers.</li>
         <li>Audio data: word recordings you register, sounds recorded during training, recording time and duration, the linked account identifier, and audio features and results generated during comparison. Recordings may contain human voices or background conversations.</li>
       </ul>
+      <p>Anonymous sign-in lets you use the service without entering an email, but creates an anonymous account and identifiers. Parrot information, registered content and usage records are stored linked to that account; the same consent rules apply to server audio transfers. Anonymous sign-in is not irreversible anonymisation. If you link a social account to your anonymous account, email and login information are associated with the existing account and its records. Anonymous users can request deletion and exercise rights under sections 12 and 15; we may request the minimum information needed to identify the relevant account. We treat information linked to anonymous accounts as personal data. You may lose access to an anonymous account after uninstalling the app or changing devices, so we recommend requesting server-data deletion in the app before uninstalling it.</p>
       <p>Registered human voice recordings are used for repeated playback and as a reference to assess that user&#x27;s parrot pronunciation. They are not reused for AI model training, model performance evaluation or a shared reference for other users. Audio analysis is not intended to identify or authenticate a person.</p>
       <p>Audio is sent to our servers only with your consent to audio collection. Audio not sent to the server is not compared or analysed on the server. Recordings and audio features linkable to a user through an account or storage path are managed as personal data.</p>
       <p>We do not include precise GPS location, government identification numbers or financial account information among the data collected. Please avoid entering information identifying a person in parrot or learning word names.</p>
@@ -129,7 +130,7 @@
 
     <article>
       <h2>4. Processing and Retention Period of Personal Information</h2>
-      <p>Recording files and recording metadata sent to our servers are automatically deleted after 180 days from collection. Account, profile, photo, usage and analytics data are retained for the period needed for their respective purposes and handled according to deletion requests and applicable law. Uninstalling the app does not itself delete information held on our servers.</p>
+      <p>Recording files and recording metadata sent to our servers are automatically deleted after 180 days from collection. Account, profile, photo, usage and analytics data are retained for the period needed for their respective purposes and handled according to deletion requests and applicable law. Uninstalling the app does not itself delete information held on our servers. Audio features and pronunciation results derived from a recording are also automatically deleted 180 days after that recording was collected.</p>
     </article>
     <hr>
 
@@ -144,6 +145,7 @@
       <p>The external services and processing tasks used to operate the service are listed below. Data processed independently by a social login provider is also subject to that provider&#x27;s privacy policy.</p>
       <ul>
         <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a>: Usage statistics, crash diagnostics and notifications; processing device and app identifiers, consented usage events, error records and notification tokens</li>
+        <li><a href="https://policies.google.com/privacy">Google Analytics</a>: Website visit and usage statistics; visit records and related identifiers are processed after consent where required</li>
         <li><a href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a>: Usability analysis using consented screen interactions and usage events</li>
         <li><a href="https://aws.amazon.com/privacy/">Amazon Web Services (AWS)</a>: Server operation and data storage in the Seoul region; processing account and user content data, consented audio and recording metadata</li>
         <li><a href="https://supabase.com/privacy">Supabase</a>: Account authentication and login session management; processing account identifiers, login providers and supplied email addresses</li>
@@ -156,7 +158,6 @@
     <article>
       <h2>7. Consent to Collection and Use of Personal Information and How to Decline</h2>
       <p>Server audio transfers, optional analytics and session replay are processed according to consent for each purpose. If you decline optional analytics, we do not send the corresponding analytics data. You may request withdrawal through the app&#x27;s consent settings or the contact in section 15. Withdrawal does not affect the lawfulness of processing before withdrawal. Microphone permission and iOS tracking permission are distinct from consent to the purposes of personal data processing.</p>
-      <p>Audio is sent to our servers only with your consent to audio collection. Audio not sent to the server is not compared or analysed on the server. Recordings and audio features linkable to a user through an account or storage path are managed as personal data.</p>
     </article>
     <hr>
 
@@ -174,7 +175,7 @@
 
     <article>
       <h2>10. Procedures and Methods for Destroying Personal Information</h2>
-      <p>Uninstalling the app and deleting server data are separate processes. Relevant server data is deleted through the applicable in-app deletion function or a deletion request to the contact in section 15. Recording files and recording metadata are automatically deleted after 180 days from collection. Where law requires retention, we explain the basis and period separately. After withdrawal, we stop processing based on that consent and delete relevant data without another lawful retention basis.</p>
+      <p>Uninstalling the app and deleting server data are separate processes. Relevant server data is deleted through the applicable in-app deletion function or a deletion request to the contact in section 15. Recording files and recording metadata are automatically deleted after 180 days from collection. Where law requires retention, we explain the basis and period separately. After withdrawal, we stop processing based on that consent and delete relevant data without another lawful retention basis. Audio features and pronunciation results derived from a recording are also automatically deleted 180 days after that recording was collected.</p>
     </article>
     <hr>
 
@@ -182,7 +183,7 @@
       <h2>11. Measures to Ensure the Security of Personal Information</h2>
       <p>We take the following measures to ensure the security of personal information:</p>
       <ul>
-        <li>Encryption in transit: all collected information is transmitted over the network encrypted using HTTPS/TLS.</li>
+        <li>Encryption in transit: we apply HTTPS/TLS encryption to data transfers.</li>
         <li>Administrative and technical safeguards: we maintain reasonable administrative and technical safeguards, such as managing access rights to personal information.</li>
       </ul>
       <p>No method of transmission over a network or electronic storage is completely secure, however, and we cannot guarantee absolute security.</p>
@@ -218,9 +219,7 @@
       <p>Data categories include account and device identifiers, email and profile information, usage records, approximate location, uploaded photos and consented audio. Voice recordings are not used for identity recognition or authentication. Government identification numbers, financial account information and precise location are not included among the data collected.</p>
 
       <h3>2. Sale and sharing</h3>
-      <!-- 이 문구는 앱의 광고 설정과 무관하게 정합적이도록 "옵트아웃 제공형"으로 작성됨.
-           향후 Firebase 광고 기능(Google signals·AAID)을 완전히 끄면 "sharing 없음"으로 단순화 가능. -->
-      <p>We do not sell your personal information for monetary consideration, and we do not use it to serve you targeted advertising. Our analytics providers do collect advertising and device identifiers; to the extent this is considered "sharing" for cross-context behavioral advertising under applicable state law, you may opt out at any time using your device's advertising settings and, on iOS, by declining tracking (see Section 7). We do not knowingly sell or share the personal information of consumers under 16 years of age.</p>
+      <p>Advertising identifiers may be processed only within the scope of your consent to optional analytics (section 2). Where this constitutes sharing under applicable state law, you can opt out through the consent-withdrawal procedure in section 7, device advertising settings or iOS tracking controls.</p>
 
       <h3>3. Sensitive personal information</h3>
       <p>We do not collect precise geolocation or other sensitive personal information for the purpose of inferring characteristics about you, and we do not use or disclose sensitive personal information beyond the purposes permitted by law.</p>
@@ -255,7 +254,7 @@
 
       <h3>4. Transfers outside the EEA</h3>
       <p>Transfers outside the EEA require an applicable adequacy decision or appropriate safeguards such as Standard Contractual Clauses (SCCs) covering the recipient and processing. The scope and validity of Korea&#x27;s adequacy decision or a US recipient&#x27;s Data Privacy Framework (DPF) participation must be checked; they do not automatically cover every provider. Information about applicable safeguards can be requested through section 15. Transfers subject to UK or Swiss law follow the respective rules.</p>
-      <p>The EU reaffirmed Korea’s adequacy on 23 July 2026. Korea-to-EU/EEA transfers must fall within the equivalence recognition effective 16 September 2025. Neither removes other data protection duties.</p>
+      <p>The EU reaffirmed Korea’s adequacy on 23 July 2026. For transfers from Korea to the EU/EEA, we check whether the equivalence recognition effective 16 September 2025 applies. Neither framework removes other duties such as consent, notice, security, retention and deletion.</p>
       <p><a href="https://commission.europa.eu/news-and-media/news/commission-finds-republic-korea-continues-provide-adequate-level-protection-personal-data-2026-07-23_en">EU → Korea: 2026-07-23</a> / <a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=371">Korea → EU/EEA: 2025-09-16</a></p>
 
       <h3>5. Children</h3>
