@@ -31,3 +31,4 @@ jobs:
         with:
           node-version: "22"
       - run: npx --yes html-validate@11 "**/*.html"
+      - run: node scripts/check-download-links.cjs

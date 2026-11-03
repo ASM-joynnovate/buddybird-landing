@@ -86,6 +86,21 @@ QR로 몇 명이 들어왔는지는 GA4에서 본다. 랜딩과 같은 속성(`G
 
 집계에 쓰는 `/g/collect` 는 gtag.js 가 내부적으로 쓰는 엔드포인트다. API secret이 필요 없는 대신 공식 문서에 없는 경로라서, GA4에서 `/dl/` 수치가 갑자기 0이 되면 이 호출부터 확인한다.
 
+### 랜딩 캠페인의 스토어 다운로드 집계
+
+`src=landing`과 `src=landig_free`는 자동 이동 및 스토어 선택 버튼에서 각각 같은 캠페인 이름으로 전달한다. 다른 `src`와 태그 없는 QR의 스토어 링크는 기존대로 유지한다.
+
+- iOS: `https://apps.apple.com/app/apple-store/id6783652711?pt=129074287&ct=landing&mt=8`
+- Android: `https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&referrer=utm_source%3Dlanding%26utm_medium%3Dreferral%26utm_campaign%3Dlanding`
+
+시작 버튼은 위 주소의 캠페인 값 `landing`을 `landig_free`로 사용한다. Apple provider token은 제공받은 `129074287`을 사용한다.
+
+다운로드 성과는 App Store Connect의 캠페인과 Play Console의 UTM source/campaign에서 확인한다. 웹 GA에 설치 완료가 자동 전송되는 구성은 아니다. Apple은 링크 사용 후 24시간 이내 최초 다운로드를 귀속하며, 캠페인별 최초 다운로드 사용자가 5명 이상이어야 데이터를 표시한다.
+
+공식 문서: [Apple 캠페인 링크](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links), [Play Console 획득 분석](https://support.google.com/googleplay/android-developer/answer/9859173).
+
+`node scripts/check-download-links.cjs`로 캠페인 값, 자동 이동, 스토어 선택 버튼, 기존 QR 동작을 네트워크 없이 검증한다. 실제 스토어 집계는 배포 후 확인해야 한다.
+
 ### QR 코드
 
 | 파일 | 용도 |
