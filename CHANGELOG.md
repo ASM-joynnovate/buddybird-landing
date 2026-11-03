@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.2.0...v1.3.0) (2026-11-03)
+
+
+### Features
+
+* **landing:** /dl 채널 src별 스토어 캠페인 전달과 GA 이벤트 구분 ([32fc225](https://github.com/ASM-joynnovate/buddybird-landing/commit/32fc2255f0a21c6f30b59d71a667799d14712bf3))
+* **landing:** /dl 채널 src별 스토어 캠페인 전달과 GA 이벤트 구분 ([#65](https://github.com/ASM-joynnovate/buddybird-landing/issues/65)) ([4574d3f](https://github.com/ASM-joynnovate/buddybird-landing/commit/4574d3f48066a928966337fb96df5f217e2215a5))
+
+
+### Bug Fixes
+
+* 다국어 랜딩 다운로드 연결 및 스토어 캠페인 추적 [BB-852] ([#63](https://github.com/ASM-joynnovate/buddybird-landing/issues/63)) ([e066f4c](https://github.com/ASM-joynnovate/buddybird-landing/commit/e066f4c70fbabfff545c341f087cb0aa3c56b748))
+
+
+### Documentation
+
+* 익명 계정과 음성 보존기간을 포함한 방침 개정 [BB-854] ([#66](https://github.com/ASM-joynnovate/buddybird-landing/issues/66)) ([4d4fe90](https://github.com/ASM-joynnovate/buddybird-landing/commit/4d4fe90635d933acd430cd47d75d585ed49fdafe))
+
 ## [1.2.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.1.0...v1.2.0) (2026-10-23)
 
 
