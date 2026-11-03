@@ -20,6 +20,21 @@
   // hl 미지정 — Play가 기기 언어를 따른다.
   var PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.joynnovate.buddybird';
 
+  // 채널 식별값. marketing-pipeline 의 channel-urls.yaml 에 적힌 src 가 그대로 온다.
+  // 등록 목록과 대조하지 않고 형식만 본다 — 캠페인 URL은 src 하나로 정해지므로, 새 채널을
+  // 열 때 이 페이지를 다시 배포하지 않아도 되고 예전에 뿌린 src 도 끊기지 않는다.
+  // 40자는 App Store ct 의 길이 상한이다. 대소문자는 채널 구분에 쓰이므로 바꾸지 않는다.
+  var rawSource = new URLSearchParams(location.search).get('src');
+  var source = rawSource && /^[A-Za-z0-9_-]{1,40}$/.test(rawSource) ? rawSource : null;
+  var sourceStatus = !rawSource ? 'none' : source ? 'valid' : 'invalid';
+  if (source) {
+    APP_STORE = 'https://apps.apple.com/app/apple-store/id6783652711' +
+      '?pt=129074287&ct=' + source + '&mt=8';
+    PLAY_STORE += '&referrer=' + encodeURIComponent(
+      'utm_source=' + source + '&utm_medium=referral&utm_campaign=' + source
+    );
+  }
+
   // 랜딩과 같은 GA4 속성. 클라이언트에 노출되도록 설계된 공개 값이다.
   var MEASUREMENT_ID = 'G-7KBZ20F3C5';
 
@@ -29,30 +44,62 @@
   var isAndroid = /Android/.test(ua);
   var platform = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
 
-  // QR 유입 1건을 GA4에 알린다. gtag.js 를 불러 기다리면 그 사이 페이지를 떠나
+  // 랜딩의 consent.js 와 같은 기준이다. 동의가 필요한 지역인데 랜딩에서 허용한 적이 없으면
+  // 집계하지 않는다. 같은 도메인이라 랜딩에서 저장한 선택을 그대로 읽는다.
+  var CONSENT_ZONES = ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik',
+    'Atlantic/Faroe', 'Asia/Nicosia', 'Asia/Famagusta'];
+  function analyticsAllowed() {
+    var tz;
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch (e) {
+      tz = null;
+    }
+    if (tz !== null && tz.indexOf('Europe/') !== 0 && CONSENT_ZONES.indexOf(tz) === -1) return true;
+    try { return localStorage.getItem('bb-consent') === 'granted'; } catch (e) { return false; }
+  }
+
+  var cid;
+  try {
+    // 랜딩을 이미 방문했다면 gtag 가 심은 _ga 쿠키의 client id 를 이어 쓴다.
+    var m = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
+    cid = m && m[1];
+  } catch (e) {}
+  // 쿠키가 없으면 방문마다 새 값이 된다. 그래서 /dl 수치는 고유 사용자가 아니라 방문 수다.
+  cid = cid || Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
+  var tracking = !!navigator.sendBeacon && analyticsAllowed();
+
+  // GA4에 이벤트 1건을 보낸다. gtag.js 를 불러 기다리면 그 사이 페이지를 떠나
   // 집계가 비므로, 라이브러리 없이 sendBeacon 으로 직접 쏜다. sendBeacon 은 큐에
   // 넣는 즉시 리턴하고 언로드 중에도 전송을 보장하므로 이동이 늦어지지 않는다.
-  function countVisit() {
-    if (!navigator.sendBeacon) return;
-    var cid;
-    try {
-      // 랜딩을 이미 방문했다면 gtag 가 심은 _ga 쿠키의 client id 를 이어 쓴다.
-      var m = document.cookie.match(/_ga=GA\d+\.\d+\.(\d+\.\d+)/);
-      cid = m ? m[1] : Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
-    } catch (e) {
-      cid = Math.floor(Math.random() * 1e9) + '.' + Math.floor(Date.now() / 1000);
-    }
+  function track(name, extra) {
+    if (!tracking) return;
     var q = 'v=2&tid=' + MEASUREMENT_ID +
       '&cid=' + encodeURIComponent(cid) +
-      '&en=page_view' +
+      '&en=' + name +
       '&dl=' + encodeURIComponent(location.href) +
       '&dr=' + encodeURIComponent(document.referrer) +
       '&dt=' + encodeURIComponent(document.title) +
-      '&ep.platform=' + platform;
+      '&ep.platform=' + platform +
+      '&ep.src_status=' + sourceStatus +
+      (source ? '&ep.download_source=' + source : '') +
+      (extra || '');
     try { navigator.sendBeacon('https://www.google-analytics.com/g/collect?' + q); } catch (e) {}
   }
 
-  countVisit();
+  track('page_view');
+
+  // 버튼은 데스크톱과, 자동 이동이 막히는 인앱 브라우저의 진입점이다. 같은 캠페인 URL을 쓰고,
+  // 눌렀을 때 store_click 을 남겨 자동 이동과 직접 선택을 가른다.
+  document.addEventListener('DOMContentLoaded', function () {
+    [['ios', APP_STORE], ['android', PLAY_STORE]].forEach(function (pair) {
+      var link = document.querySelector('[data-store="' + pair[0] + '"]');
+      link.href = pair[1];
+      link.addEventListener('click', function () {
+        track('store_click', '&ep.target_store=' + pair[0]);
+      });
+    });
+  });
 
   // 데스크톱은 보내지 않는다 — 스토어 앱이 없으니 아래 두 버튼에서 직접 고르게 둔다.
   // history를 남기지 않아야 뒤로가기가 이 페이지에 갇히지 않는다.
@@ -73,14 +120,14 @@
     </p>
 
     <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;margin-top:12px;">
-      <a href="https://apps.apple.com/app/id6783652711" aria-label="Download on the App Store" style="display:inline-flex;align-items:center;justify-content:center;gap:13px;background:#fff;color:#3C3C3C;text-decoration:none;height:60px;padding:0 24px;border:2px solid #E5E5E5;border-radius:16px;box-shadow:0 4px 0 #E5E5E5;">
+      <a data-store="ios" href="https://apps.apple.com/app/id6783652711" aria-label="Download on the App Store" style="display:inline-flex;align-items:center;justify-content:center;gap:13px;background:#fff;color:#3C3C3C;text-decoration:none;height:60px;padding:0 24px;border:2px solid #E5E5E5;border-radius:16px;box-shadow:0 4px 0 #E5E5E5;">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="#3C3C3C" aria-hidden="true"><path d="M16.36 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.71 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.59-.03-.01-2.4-.92-2.42-3.65zM14.13 5.93c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.67-1.1 1.75-.96 2.78 1.02.08 2.06-.52 2.69-1.25z"/></svg>
         <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left;">
           <span style="font-weight:700;font-size:12px;color:#777;">Download on the</span>
           <span style="font-weight:900;font-size:19px;">App Store</span>
         </span>
       </a>
-      <a href="https://play.google.com/store/apps/details?id=com.joynnovate.buddybird" aria-label="Get it on Google Play" style="display:inline-flex;align-items:center;justify-content:center;gap:13px;background:#fff;color:#3C3C3C;text-decoration:none;height:60px;padding:0 24px;border:2px solid #E5E5E5;border-radius:16px;box-shadow:0 4px 0 #E5E5E5;">
+      <a data-store="android" href="https://play.google.com/store/apps/details?id=com.joynnovate.buddybird" aria-label="Get it on Google Play" style="display:inline-flex;align-items:center;justify-content:center;gap:13px;background:#fff;color:#3C3C3C;text-decoration:none;height:60px;padding:0 24px;border:2px solid #E5E5E5;border-radius:16px;box-shadow:0 4px 0 #E5E5E5;">
         <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.3c-.25.26-.4.66-.4 1.18v17.04c0 .52.15.92.4 1.18l.06.05L13.1 12.3v-.22L3.66 2.25l-.06.05z" fill="#00D2FF"/><path d="M16.3 15.5l-3.2-3.2v-.22l3.2-3.2.07.04 3.78 2.15c1.08.61 1.08 1.62 0 2.24l-3.78 2.15-.07.04z" fill="#FFCE00"/><path d="M16.37 15.46L13.1 12.19 3.6 21.7c.36.38.94.42 1.6.05l11.17-6.29z" fill="#FF3A44"/><path d="M16.37 8.92L5.2 2.64c-.66-.38-1.24-.33-1.6.05l9.5 9.5 3.27-3.27z" fill="#00E676"/></svg>
         <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left;">
           <span style="font-weight:700;font-size:12px;color:#777;">GET IT ON</span>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chính sách quyền riêng tư · BuddyBird</title>
-<meta name="description" content="Chính sách quyền riêng tư của BuddyBird. Một số thông tin được thu thập qua công cụ phân tích để cải thiện chất lượng ứng dụng; trang này giải thích các loại thông tin được thu thập, mục đích, việc ủy thác xử lý cho bên thứ ba và việc chuyển thông tin ra nước ngoài.">
+<meta name="description" content="Chúng tôi xử lý dữ liệu cá nhân để xác thực và quản lý tài khoản, lưu và phát thông tin cùng bản ghi âm của vẹt, so sánh phát âm, gửi thông báo và hỗ trợ. Phân tích sử dụng tùy chọn và phát lại phiên cần sự đồng ý riêng.">
 <link rel="canonical" href="https://buddybird.xyz/vi/privacy/">
 <link rel="alternate" hreflang="ko" href="https://buddybird.xyz/ko/privacy/">
 <link rel="alternate" hreflang="en" href="https://buddybird.xyz/en/privacy/">
@@ -95,147 +95,86 @@
 
   <main class="doc">
     <h1>Chính sách quyền riêng tư</h1>
-    <p class="dates">Công bố <span>ngày 20 tháng 10 năm 2026</span> · Có hiệu lực từ <span>ngày 20 tháng 10 năm 2026</span></p>
+    <p class="dates" id="privacy-review-draft">Dự thảo để rà soát · Chưa ấn định ngày hiệu lực</p>
 
     <p class="lead">BuddyBird (sau đây gọi là “Dịch vụ”) do joynnovate (sau đây gọi là “Đơn vị vận hành”) vận hành. Đơn vị vận hành coi trọng thông tin cá nhân của người dùng và tuân thủ Luật Bảo vệ thông tin cá nhân của Hàn Quốc (개인정보 보호법) cùng các quy định pháp luật liên quan.</p>
-    <p class="lead">Dịch vụ được sử dụng mà không cần đăng ký hay đăng nhập, và không thu thập thông tin nhận dạng trực tiếp bạn như họ tên thật, địa chỉ email hay số điện thoại. Tuy nhiên, để cung cấp các tính năng của ứng dụng và phân tích chất lượng, lỗi của ứng dụng, Dịch vụ thu thập và xử lý những thông tin dưới đây thông qua công cụ phân tích và công khai nội dung đó như sau.</p>
+    <p class="lead">Chúng tôi xử lý dữ liệu cá nhân để xác thực và quản lý tài khoản, lưu và phát thông tin cùng bản ghi âm của vẹt, so sánh phát âm, gửi thông báo và hỗ trợ. Phân tích sử dụng tùy chọn và phát lại phiên cần sự đồng ý riêng.</p>
 
     <article>
       <h2>Điều 1. Mục đích xử lý thông tin cá nhân</h2>
-      <p>Dịch vụ không cung cấp các tính năng đăng ký, đăng nhập, thanh toán, tư vấn, quảng cáo hay tiếp thị. Tuy nhiên, Dịch vụ thu thập và sử dụng thông tin cá nhân cho các mục đích sau:</p>
-      <ul>
-        <li>Thống kê việc sử dụng ứng dụng và phân tích tính dễ sử dụng</li>
-        <li>Chẩn đoán và khắc phục sự cố ứng dụng bị dừng đột ngột (crash) và lỗi</li>
-        <li>Cung cấp các tính năng của ứng dụng như thông báo đẩy</li>
-        <li>Cải thiện khả năng tương thích và hiệu năng của ứng dụng</li>
-      </ul>
+      <p>Mục đích xử lý gồm xác thực và quản lý tài khoản, lưu thông tin vẹt và nội dung người dùng, phát lặp lại bản ghi và so sánh với âm thanh của vẹt thuộc chính người dùng đó, gửi thông báo và trả lời yêu cầu, bảo đảm an toàn và chẩn đoán lỗi, phân tích trải nghiệm khi có sự đồng ý.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 2. Các loại thông tin cá nhân được xử lý</h2>
-
-      <h3>1. Thông tin được thu thập tự động qua công cụ phân tích</h3>
       <ul>
-        <li>Thiết bị và mã định danh: ID quảng cáo Android (AAID), mã định danh phiên bản cài đặt ứng dụng (app instance ID), ID cài đặt ẩn danh (UUID), token thông báo đẩy (FCM), mã định danh cài đặt dùng cho phân tích sự cố (trên iOS, bao gồm cả mã định danh quảng cáo (IDFA) nếu bạn cho phép theo dõi)</li>
-        <li>Vị trí gần đúng: vị trí ở cấp thành phố/khu vực được ước tính từ địa chỉ IP (không phải vị trí chính xác)</li>
-        <li>Lịch sử sử dụng ứng dụng: các sự kiện trong ứng dụng như chuyển màn hình, buổi học, ghi âm và phát lại từ; phát lại phiên sử dụng (session replay – đường đi của các thao tác trên màn hình như chạm, vuốt)</li>
-        <li>Thông tin thiết bị và môi trường: phiên bản ứng dụng, phiên bản hệ điều hành, mẫu thiết bị, ngôn ngữ cài đặt</li>
-        <li>Thông tin về sự cố dừng đột ngột (crash) và thông tin chẩn đoán: stack trace, trạng thái thiết bị tại thời điểm xảy ra sự cố, v.v.</li>
+        <li>Dữ liệu tài khoản: mã định danh tài khoản, nhà cung cấp đăng nhập, email được cung cấp khi đăng nhập mạng xã hội, thông tin và ảnh hồ sơ bạn đăng ký</li>
+        <li>Nội dung người dùng: tên, loài, tuổi và mục tiêu học của vẹt, tên từ học, ảnh vẹt được tải lên và lịch sử học</li>
+        <li>Dữ liệu thiết bị và sử dụng: mã định danh ứng dụng và bản cài đặt, mã thông báo đẩy, phiên bản ứng dụng và hệ điều hành, mẫu thiết bị, ngôn ngữ, địa chỉ IP và vị trí gần đúng, lỗi và chẩn đoán. Phân tích tùy chọn có thể gồm sự kiện sử dụng, thao tác màn hình và mã quảng cáo trong phạm vi đồng ý.</li>
+        <li>Dữ liệu âm thanh: bản ghi từ đã đăng ký, âm thanh ghi khi học, thời điểm và độ dài, mã tài khoản liên kết, đặc trưng âm thanh và kết quả tạo ra khi so sánh. Bản ghi có thể chứa giọng người hoặc hội thoại xung quanh.</li>
       </ul>
-
-      <h3>2. Thông tin do bạn tự nhập</h3>
-      <ul>
-        <li>Tên, loài (species), tuổi và mục tiêu học của vẹt (thú cưng)</li>
-        <li>Tên các từ cần học mà bạn đã thêm hoặc chỉnh sửa</li>
-      </ul>
-
-      <h3>3. Thông tin chỉ được thu thập khi bạn đồng ý</h3>
-      <ul>
-        <li>Âm thanh được ghi âm trong buổi học và tệp ghi âm giọng nói các từ do bạn ghi âm, thông tin ghi âm như thời điểm và độ dài, mã định danh ẩn danh (uid ẩn danh của Firebase), phiên bản ứng dụng và thông tin thiết bị</li>
-      </ul>
-      <p>Các thông tin trên chỉ được gửi lên máy chủ khi bạn đồng ý tại màn hình đồng ý thu thập âm thanh trong ứng dụng, nhằm xây dựng và cải thiện tính năng dạy vẹt phát âm. Nếu bạn không đồng ý, tệp ghi âm chỉ được lưu trên thiết bị, và việc từ chối không ảnh hưởng gì đến việc sử dụng Dịch vụ.</p>
-      <p>Trong số các thông tin bạn nhập ở trên, một phần văn bản như tên vẹt và tên các từ cần học được gửi đến công cụ phân tích (Google Firebase, Microsoft Clarity) để phân tích tính dễ sử dụng. Đây là thông tin về thú cưng và nội dung học, không phải thông tin của chính bạn với tư cách người nuôi.</p>
-
-      <h3>4. Thông tin không thu thập</h3>
-      <ul>
-        <li>Thông tin nhận dạng trực tiếp bạn như họ tên thật, địa chỉ email, số điện thoại</li>
-        <li>Thông tin vị trí chính xác (GPS)</li>
-        <li>Ảnh và video (ảnh đại diện hồ sơ chỉ được dùng trên thiết bị và không được gửi ra ngoài)</li>
-      </ul>
+      <p>Đăng nhập ẩn danh không yêu cầu nhập email nhưng vẫn tạo tài khoản và mã định danh. Thông tin vẹt, nội dung và lịch sử sử dụng được lưu gắn với tài khoản đó; việc gửi âm thanh áp dụng cùng yêu cầu đồng ý. Đăng nhập ẩn danh không có nghĩa là dữ liệu đã được ẩn danh không thể liên kết lại. Nếu liên kết tài khoản xã hội với tài khoản ẩn danh, email và thông tin đăng nhập gắn với tài khoản hiện có và lịch sử của nó. Người dùng ẩn danh cũng có quyền yêu cầu xóa và thực hiện quyền theo Điều 12 và 15; chúng tôi có thể yêu cầu thông tin tối thiểu để xác định tài khoản liên quan. Chúng tôi xử lý thông tin gắn với tài khoản ẩn danh như dữ liệu cá nhân. Bạn có thể mất quyền truy cập tài khoản sau khi gỡ ứng dụng hoặc đổi thiết bị, vì vậy chúng tôi khuyên bạn yêu cầu xóa dữ liệu máy chủ trong ứng dụng trước khi gỡ cài đặt.</p>
+      <p>Giọng người đã đăng ký được dùng để phát lặp lại và làm mẫu so sánh phát âm của vẹt thuộc người dùng đó. Không tái sử dụng để huấn luyện mô hình AI, đánh giá hiệu năng mô hình hay làm mẫu chung cho người dùng khác. Phân tích âm thanh không nhằm nhận diện hoặc xác thực danh tính con người.</p>
+      <p>Chỉ gửi âm thanh lên máy chủ khi bạn đồng ý thu thập âm thanh. Âm thanh không được gửi lên không được so sánh hay phân tích trên máy chủ. Bản ghi và đặc trưng âm thanh có thể liên kết với người dùng qua tài khoản hoặc đường dẫn lưu trữ được quản lý như dữ liệu cá nhân.</p>
+      <p>Không thu thập vị trí GPS chính xác, số giấy tờ do chính phủ cấp hoặc thông tin tài khoản tài chính. Hãy tránh nhập thông tin nhận diện người vào tên vẹt hoặc tên từ học.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 3. Phương thức thu thập thông tin cá nhân</h2>
-      <p>Dịch vụ thu thập thông tin cá nhân theo các phương thức sau:</p>
-      <ul>
-        <li>Thu thập tự động thông qua công cụ phân tích (Google Firebase Analytics, Crashlytics, Cloud Messaging và Microsoft Clarity) trong quá trình bạn sử dụng ứng dụng</li>
-        <li>Thông tin bạn tự nhập trong ứng dụng</li>
-        <li>Gửi tệp ghi âm của người dùng đã đồng ý thu thập âm thanh lên máy chủ của Đơn vị vận hành</li>
-      </ul>
-      <p>Mọi thông tin được thu thập đều được mã hóa (HTTPS/TLS) khi truyền qua mạng viễn thông.</p>
+      <p>Dữ liệu được thu thập từ nội dung bạn nhập và tải lên, nhà cung cấp đăng nhập bạn chọn, nhật ký sử dụng dịch vụ, việc gửi âm thanh đã đồng ý và công cụ phân tích tùy chọn. Dữ liệu truyền được mã hóa bằng HTTPS/TLS.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 4. Thời hạn xử lý và lưu giữ thông tin cá nhân</h2>
-      <p>Thông tin phân tích và chẩn đoán được thu thập tự động sẽ được lưu giữ theo chính sách lưu giữ dữ liệu của từng nhà cung cấp dịch vụ phân tích (ví dụ: Firebase Analytics mặc định tối đa 14 tháng, Firebase Crashlytics khoảng 90 ngày).</p>
-      <p>Thông tin bạn nhập (thông tin về vẹt, các từ cần học, v.v.) về cơ bản được lưu trên thiết bị; khi bạn xóa ứng dụng, thông tin lưu trên thiết bị và mã định danh ẩn danh cũng bị xóa theo.</p>
-      <p>Tệp ghi âm và thông tin ghi âm được gửi lên máy chủ khi bạn đồng ý thu thập âm thanh sẽ tự động bị xóa sau 180 ngày kể từ ngày thu thập.</p>
+      <p>Tệp ghi âm và siêu dữ liệu ghi âm gửi lên máy chủ tự động được xóa sau 180 ngày kể từ ngày thu thập. Tài khoản, hồ sơ, ảnh, dữ liệu sử dụng và phân tích được giữ trong thời gian cần thiết cho từng mục đích và xử lý theo yêu cầu xóa cùng luật áp dụng. Gỡ ứng dụng không tự động xóa dữ liệu trên máy chủ. Đặc trưng âm thanh và kết quả đánh giá phát âm tạo từ bản ghi cũng tự động được xóa sau 180 ngày kể từ ngày thu thập bản ghi đó.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 5. Cung cấp thông tin cá nhân cho bên thứ ba</h2>
-      <p>Dịch vụ không bán thông tin cá nhân của bạn ra bên ngoài và không cung cấp cho bên thứ ba, trừ trường hợp pháp luật có quy định riêng.</p>
-      <p>Tuy nhiên, Dịch vụ ủy thác các công việc phân tích và chẩn đoán lỗi cần thiết cho việc vận hành cho các dịch vụ chuyên môn bên ngoài như nêu tại Điều 6 dưới đây.</p>
+      <p>Chúng tôi không bán dữ liệu cá nhân. Việc xác thực, lưu trữ, phân tích và chẩn đoán lỗi được giao cho các nhà cung cấp ở Điều 6. Việc cung cấp riêng cho bên thứ ba phải có căn cứ pháp lý và đáp ứng yêu cầu thông báo hoặc đồng ý theo luật áp dụng.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 6. Ủy thác xử lý và chuyển thông tin cá nhân ra nước ngoài</h2>
-      <p>Để nâng cao chất lượng ứng dụng và phân tích thống kê sử dụng, lỗi, Dịch vụ ủy thác công việc xử lý thông tin cá nhân cho các dịch vụ ở nước ngoài như dưới đây. Ngoài ra, để vận hành máy chủ, Dịch vụ sử dụng dịch vụ đám mây đặt tại khu vực (region) trong Hàn Quốc.</p>
-
-      <h3>1. Google LLC (Firebase)</h3>
+      <p>Các dịch vụ bên ngoài và công việc được giao được liệt kê dưới đây. Dữ liệu do nhà cung cấp đăng nhập mạng xã hội tự xử lý cũng chịu chính sách riêng của nhà cung cấp đó.</p>
       <ul>
-        <li>Bên nhận: Google LLC</li>
-        <li>Quốc gia nhận / nơi lưu trữ: Hoa Kỳ</li>
-        <li>Thông tin được chuyển: mã định danh thiết bị và quảng cáo, vị trí gần đúng, lịch sử sử dụng ứng dụng, thông tin sự cố và chẩn đoán, v.v.</li>
-        <li>Công việc được ủy thác: phân tích thống kê sử dụng (Analytics), chẩn đoán sự cố dừng đột ngột (Crashlytics), thông báo đẩy (Cloud Messaging)</li>
-        <li>Thời điểm và phương thức chuyển: tại thời điểm sử dụng ứng dụng, được mã hóa (HTTPS/TLS) và truyền qua mạng viễn thông</li>
+        <li><a href="https://firebase.google.com/support/privacy">Google Firebase</a>: Thống kê sử dụng, chẩn đoán sự cố và thông báo; mã thiết bị và ứng dụng, sự kiện đã đồng ý, nhật ký lỗi và mã thông báo</li>
+        <li><a href="https://policies.google.com/privacy">Google Analytics</a>: Thống kê truy cập và sử dụng trang web; lịch sử truy cập và mã định danh liên quan được xử lý sau khi có đồng ý nếu cần</li>
+        <li><a href="https://privacy.microsoft.com/privacystatement">Microsoft Clarity</a>: Phân tích trải nghiệm bằng thao tác màn hình và sự kiện sử dụng đã được đồng ý</li>
+        <li><a href="https://aws.amazon.com/privacy/">Amazon Web Services (AWS)</a>: Vận hành máy chủ và lưu trữ tại vùng Seoul; dữ liệu tài khoản và nội dung người dùng, âm thanh đã đồng ý và siêu dữ liệu ghi âm</li>
+        <li><a href="https://supabase.com/privacy">Supabase</a>: Xác thực tài khoản và quản lý phiên đăng nhập; mã tài khoản, nhà cung cấp đăng nhập và email được cung cấp</li>
+        <li><a href="https://sentry.io/privacy/">Sentry</a>: Chẩn đoán lỗi và hiệu năng, phát lại phiên đã đồng ý; lỗi, thông tin thiết bị và mã định danh liên quan</li>
       </ul>
-
-      <h3>2. Microsoft Corporation (Clarity)</h3>
-      <ul>
-        <li>Bên nhận: Microsoft Corporation</li>
-        <li>Quốc gia nhận / nơi lưu trữ: Hoa Kỳ</li>
-        <li>Thông tin được chuyển: lịch sử sử dụng ứng dụng, phát lại phiên sử dụng, thông tin thiết bị, dữ liệu hành vi người dùng, v.v.</li>
-        <li>Công việc được ủy thác: cải thiện tính dễ sử dụng và phân tích trải nghiệm người dùng</li>
-        <li>Thời điểm và phương thức chuyển: tại thời điểm sử dụng ứng dụng, được mã hóa (HTTPS/TLS) và truyền qua mạng viễn thông</li>
-      </ul>
-
-      <h3>3. Amazon Web Services, Inc. (AWS)</h3>
-      <ul>
-        <li>Bên nhận ủy thác: Amazon Web Services, Inc.</li>
-        <li>Nơi lưu trữ: Hàn Quốc (khu vực Seoul)</li>
-        <li>Thông tin được xử lý: tệp ghi âm của người dùng đã đồng ý thu thập âm thanh, thông tin ghi âm, mã định danh ẩn danh, phiên bản ứng dụng và thông tin thiết bị</li>
-        <li>Công việc được ủy thác: vận hành máy chủ và lưu trữ tệp ghi âm</li>
-        <li>Thời hạn lưu giữ: tự động xóa sau 180 ngày kể từ ngày thu thập</li>
-      </ul>
+      <!-- PUBLICATION BLOCKER: verify each contracting entity, contact, country, transfer basis/timing, retention and refusal effect before publication. -->
     </article>
     <hr>
 
     <article>
       <h2>Điều 7. Đồng ý thu thập, sử dụng thông tin cá nhân và cách từ chối</h2>
-      <p>Bạn có thể lựa chọn như sau đối với việc thu thập thông tin cá nhân cho mục đích phân tích và theo dõi:</p>
-      <ul>
-        <li>iOS: khi mở ứng dụng lần đầu, ứng dụng sẽ hỏi bạn có cho phép theo dõi hay không (App Tracking Transparency). Nếu bạn từ chối, việc thu thập dữ liệu phân tích và theo dõi, bao gồm mã định danh quảng cáo (IDFA), sẽ bị tắt (trừ chẩn đoán sự cố). Bạn có thể thay đổi lựa chọn này tại [Cài đặt] → [Quyền riêng tư &amp; Bảo mật] → [Theo dõi].</li>
-        <li>Android: thông tin phân tích và chẩn đoán được thu thập tự động để cung cấp các tính năng của ứng dụng và không thể tắt riêng trong ứng dụng. Nếu muốn ngừng việc thu thập, bạn chỉ cần xóa ứng dụng.</li>
-      </ul>
-      <p>Kể cả khi bạn từ chối đồng ý, bạn vẫn có thể sử dụng bình thường các tính năng học chính của ứng dụng.</p>
+      <p>Gửi âm thanh lên máy chủ, phân tích tùy chọn và phát lại phiên dựa trên sự đồng ý cho từng mục đích. Nếu từ chối phân tích tùy chọn, dữ liệu phân tích tương ứng không được gửi. Bạn có thể yêu cầu rút lại trong cài đặt đồng ý của ứng dụng hoặc qua liên hệ tại Điều 15. Việc rút lại không ảnh hưởng tính hợp pháp của xử lý trước đó. Quyền micro và quyền theo dõi iOS khác với sự đồng ý cho mục đích xử lý dữ liệu cá nhân.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 8. Xử lý thông tin cá nhân của trẻ em dưới 14 tuổi</h2>
-      <p>Dịch vụ là ứng dụng dành cho mọi lứa tuổi (xếp hạng độ tuổi trên kho ứng dụng: từ 3 tuổi trở lên), không nhắm đến nhóm tuổi cụ thể nào, và được thiết kế với giả định người sử dụng là người nuôi chăm sóc chim cảnh.</p>
-      <p>Dịch vụ không thu thập thông tin cá nhân của trẻ em dưới 14 tuổi khi chưa có sự đồng ý của người đại diện theo pháp luật. Nếu trẻ em dưới 14 tuổi sử dụng Dịch vụ, chúng tôi khuyến nghị trẻ sử dụng dưới sự hướng dẫn và giám sát của người đại diện theo pháp luật (cha mẹ hoặc người giám hộ).</p>
-      <p>Nếu Đơn vị vận hành biết được rằng thông tin cá nhân của trẻ em dưới 14 tuổi đã bị thu thập khi chưa có sự đồng ý của người đại diện theo pháp luật, Đơn vị vận hành sẽ tiêu hủy thông tin đó không chậm trễ. Các yêu cầu như xem hoặc xóa thông tin cá nhân của trẻ em và các câu hỏi liên quan có thể được gửi đến địa chỉ liên hệ tại Điều 15.</p>
+      <p>Dịch vụ dành cho người chăm sóc vẹt và không được thiết kế chủ yếu cho trẻ em. Tại Hàn Quốc, xử lý dữ liệu trẻ dưới 14 tuổi trên cơ sở đồng ý cần sự đồng ý của người đại diện hợp pháp. Các nước khác áp dụng yêu cầu tuổi và đồng ý của cha mẹ tại địa phương. Nếu biết dữ liệu trẻ được thu thập thiếu sự đồng ý cần thiết, chúng tôi ngừng xử lý và xóa dữ liệu đó. Người giám hộ có thể liên hệ hoặc yêu cầu xóa theo Điều 15.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 9. Cookie và thông tin hành vi</h2>
-      <p>Dịch vụ không triển khai quảng cáo cá nhân hóa. Tuy nhiên, các công cụ phân tích nêu trên có thể sử dụng mã định danh quảng cáo, mã định danh thiết bị và các thông tin tương tự để thống kê việc sử dụng và phân tích tính dễ sử dụng.</p>
-      <p>Bạn có thể hạn chế một phần việc thu thập này bằng cách đặt lại hoặc xóa mã định danh quảng cáo, hoặc giới hạn cá nhân hóa quảng cáo trong phần cài đặt của thiết bị.</p>
+      <p>Trang web dùng Google Analytics và Microsoft Clarity để thống kê và phân tích trải nghiệm. Khi luật yêu cầu đồng ý, công cụ chỉ được bật sau khi có đồng ý; bạn có thể đổi lựa chọn trong cài đặt cookie hiển thị trên web. Lựa chọn phân tích và phát lại phiên tùy chọn trong ứng dụng theo Điều 7.</p>
     </article>
     <hr>
 
     <article>
       <h2>Điều 10. Quy trình và phương thức tiêu hủy thông tin cá nhân</h2>
-      <p>Khi bạn xóa ứng dụng, thông tin lưu trên thiết bị và mã định danh ẩn danh sẽ bị xóa. Thông tin đã gửi đến các dịch vụ phân tích sẽ được tiêu hủy sau khi hết thời hạn lưu giữ theo chính sách lưu giữ của từng nhà cung cấp. Tệp ghi âm và thông tin ghi âm đã gửi lên máy chủ sẽ tự động bị tiêu hủy sau 180 ngày kể từ ngày thu thập.</p>
-      <p>Thông tin ở dạng tệp điện tử được xóa một cách an toàn để không thể khôi phục hoặc tái tạo.</p>
+      <p>Gỡ ứng dụng và xóa dữ liệu máy chủ là hai quy trình khác nhau. Dữ liệu máy chủ liên quan được xóa qua chức năng xóa tương ứng trong ứng dụng hoặc yêu cầu tới liên hệ ở Điều 15. Tệp và siêu dữ liệu ghi âm được tự động xóa sau 180 ngày từ ngày thu thập. Nếu luật yêu cầu lưu giữ, chúng tôi giải thích riêng căn cứ và thời hạn. Khi rút lại đồng ý, chúng tôi ngừng xử lý dựa vào đồng ý đó và xóa dữ liệu không có căn cứ lưu giữ hợp pháp khác. Đặc trưng âm thanh và kết quả đánh giá phát âm tạo từ bản ghi cũng tự động được xóa sau 180 ngày kể từ ngày thu thập bản ghi đó.</p>
     </article>
     <hr>
 
@@ -243,7 +182,7 @@
       <h2>Điều 11. Biện pháp bảo đảm an toàn thông tin cá nhân</h2>
       <p>Đơn vị vận hành áp dụng các biện pháp sau để bảo đảm an toàn thông tin cá nhân:</p>
       <ul>
-        <li>Mã hóa khi truyền: mọi thông tin được thu thập đều được mã hóa (HTTPS/TLS) khi truyền qua mạng viễn thông.</li>
+        <li>Mã hóa khi truyền: chúng tôi áp dụng mã hóa HTTPS/TLS cho việc truyền dữ liệu.</li>
         <li>Biện pháp bảo vệ về quản lý và kỹ thuật: duy trì các biện pháp bảo vệ hợp lý về quản lý và kỹ thuật, như quản lý quyền truy cập vào thông tin cá nhân.</li>
       </ul>
       <p>Tuy nhiên, không có phương thức truyền qua mạng viễn thông hay lưu trữ điện tử nào an toàn tuyệt đối, vì vậy Đơn vị vận hành không bảo đảm an ninh tuyệt đối.</p>
@@ -259,7 +198,7 @@
         <li>Yêu cầu tạm ngừng xử lý thông tin cá nhân</li>
         <li>Yêu cầu rút lại sự đồng ý</li>
       </ul>
-      <p>Bạn có thể gửi các yêu cầu này qua địa chỉ liên hệ tại Điều 15 dưới đây.</p>
+      <p>Bạn có thể yêu cầu truy cập, sửa, xóa, hạn chế xử lý và rút lại đồng ý qua chức năng ứng dụng hoặc liên hệ tại Điều 15. Chúng tôi có thể yêu cầu thông tin tài khoản tối thiểu để tìm dữ liệu. Việc dùng mã tài khoản không tự biến dữ liệu thành ẩn danh hoặc là lý do từ chối quyền của bạn.</p>
     </article>
     <hr>
 
@@ -276,16 +215,16 @@
       </ul>
 
       <h3>1. Các nhóm thông tin cá nhân được thu thập</h3>
-      <p>Xét theo các nhóm thông tin của Đạo luật Quyền riêng tư của Người tiêu dùng California (CCPA/CPRA), Đơn vị vận hành thu thập mã định danh (mã định danh thiết bị và quảng cáo), thông tin về hoạt động trên internet hoặc mạng điện tử khác (lịch sử sử dụng ứng dụng và phát lại phiên sử dụng), thông tin vị trí gần đúng (ở cấp thành phố/khu vực, không phải vị trí chính xác) và thông tin âm thanh (tệp ghi âm, nếu bạn đã đồng ý thu thập âm thanh). Đơn vị vận hành không thu thập số định danh do chính phủ cấp như số An sinh xã hội, thông tin tài khoản tài chính, thông tin vị trí chính xác hay thông tin sinh trắc học.</p>
+      <p>Các loại dữ liệu gồm mã tài khoản và thiết bị, email và hồ sơ, lịch sử sử dụng, vị trí gần đúng, ảnh tải lên và âm thanh đã đồng ý. Giọng nói không dùng để nhận diện hoặc xác thực danh tính. Không thu thập số giấy tờ chính phủ, tài khoản tài chính hoặc vị trí chính xác.</p>
 
       <h3>2. Bán và chia sẻ</h3>
-      <p>Đơn vị vận hành không bán thông tin cá nhân để nhận tiền và không sử dụng thông tin cá nhân để hiển thị quảng cáo nhắm mục tiêu cho bạn. Tuy nhiên, các nhà cung cấp công cụ phân tích có thu thập mã định danh quảng cáo và mã định danh thiết bị. Trong phạm vi việc này được coi là “chia sẻ” cho mục đích quảng cáo hành vi liên ngữ cảnh (cross-context behavioral advertising) theo luật của tiểu bang liên quan, bạn có thể từ chối bất cứ lúc nào thông qua cài đặt quảng cáo của thiết bị và tùy chọn từ chối theo dõi trên iOS (xem Điều 7). Đơn vị vận hành không bán hoặc chia sẻ thông tin cá nhân của người tiêu dùng khi biết người đó chưa đủ 16 tuổi.</p>
+      <p>Mã quảng cáo chỉ được xử lý trong phạm vi đồng ý với phân tích tùy chọn (Điều 2). Nếu việc này là chia sẻ theo luật tiểu bang áp dụng, bạn có thể từ chối qua thủ tục rút lại đồng ý ở Điều 7, cài đặt quảng cáo của thiết bị hoặc kiểm soát theo dõi của iOS.</p>
 
       <h3>3. Thông tin cá nhân nhạy cảm</h3>
       <p>Đơn vị vận hành không thu thập thông tin cá nhân nhạy cảm như thông tin vị trí chính xác nhằm suy đoán đặc điểm của bạn, và không sử dụng hay tiết lộ thông tin cá nhân nhạy cảm vượt quá các mục đích mà pháp luật cho phép.</p>
 
       <h3>4. Cách thực hiện quyền</h3>
-      <p>Bạn có thể gửi yêu cầu thực hiện quyền qua email (joynnovate@gmail.com). Vì Dịch vụ hoạt động mà không cần đăng ký hay đăng nhập, Đơn vị vận hành thường không thể liên kết thông tin phân tích đã thu thập với danh tính của bạn, do đó việc tìm thông tin của một người dùng cụ thể có thể bị hạn chế. Cách hiệu quả nhất để kiểm soát thông tin của bạn là xóa ứng dụng (xóa thông tin trên thiết bị và mã định danh ẩn danh) và sử dụng các lựa chọn nêu tại Điều 7. Đơn vị vận hành không phân biệt đối xử với bạn vì bạn đã thực hiện quyền của mình; nếu luật của tiểu bang nơi bạn cư trú có quy định thủ tục khiếu nại lại, bạn có thể khiếu nại bằng cách phản hồi câu trả lời của Đơn vị vận hành.</p>
+      <p>Bạn có thể thực hiện quyền áp dụng qua joynnovate@gmail.com. Chúng tôi chỉ xác minh danh tính và dữ liệu trong phạm vi cần thiết. Gỡ ứng dụng không xóa thông tin máy chủ; bạn có thể yêu cầu xóa riêng. Chúng tôi không phân biệt đối xử vì thực hiện quyền. Khi luật có cơ chế khiếu nại, bạn có thể trả lời phản hồi của chúng tôi để khiếu nại.</p>
 
       <h3>5. Luật “Shine the Light” của California</h3>
       <p>Đơn vị vận hành không cung cấp thông tin cá nhân cho bên thứ ba vì mục đích tiếp thị trực tiếp của bên thứ ba đó.</p>
@@ -297,13 +236,7 @@
       <p>Nếu bạn cư trú tại Khu vực Kinh tế Châu Âu (EEA), Vương quốc Anh hoặc Thụy Sĩ, điều này được áp dụng bổ sung cho bạn theo Quy định chung về bảo vệ dữ liệu của Liên minh Châu Âu (GDPR) và các luật tương đương. Những nội dung không được quy định tại điều này sẽ tuân theo Điều 1 đến Điều 13.</p>
 
       <h3>1. Cơ sở pháp lý của việc xử lý</h3>
-      <ul>
-        <li>Cung cấp các tính năng của ứng dụng như thông báo đẩy: việc xử lý cần thiết để cung cấp dịch vụ mà bạn yêu cầu (điểm b khoản 1 Điều 6 GDPR)</li>
-        <li>Chẩn đoán sự cố dừng đột ngột (crash) và lỗi, cải thiện khả năng tương thích và hiệu năng của ứng dụng: lợi ích hợp pháp của Đơn vị vận hành trong việc cung cấp dịch vụ ổn định (điểm f cùng khoản)</li>
-        <li>Thống kê việc sử dụng ứng dụng và phân tích tính dễ sử dụng: sự đồng ý của bạn nếu bạn đã cho phép theo dõi trên iOS (điểm a cùng khoản); trong các trường hợp khác, lợi ích hợp pháp của Đơn vị vận hành trong việc cải thiện Dịch vụ (điểm f cùng khoản)</li>
-        <li>Thu thập tệp ghi âm và thông tin ghi âm: sự đồng ý của bạn (điểm a cùng khoản)</li>
-      </ul>
-      <p>Khi xử lý dựa trên lợi ích hợp pháp, Đơn vị vận hành giới hạn các loại thông tin được xử lý trong phạm vi không xâm phạm quyền và lợi ích của bạn. Đơn vị vận hành không đưa ra quyết định tự động, kể cả lập hồ sơ (profiling), gây ra hệ quả pháp lý hoặc ảnh hưởng đáng kể tương tự đối với bạn.</p>
+      <p>Xử lý khách quan cần thiết cho xác thực và chức năng được yêu cầu dựa trên Điều 6(1)(b) GDPR. Gửi và so sánh âm thanh, phân tích tùy chọn và phát lại phiên dựa trên đồng ý theo Điều 6(1)(a). An ninh và chẩn đoán cần thiết có thể dựa trên lợi ích hợp pháp theo Điều 6(1)(f), cân nhắc quyền và lợi ích của bạn. Nghĩa vụ pháp lý áp dụng Điều 6(1)(c). Quyền hệ điều hành hay tuyên bố lợi ích hợp pháp không thay thế sự đồng ý riêng bắt buộc để truy cập thiết bị.</p>
 
       <h3>2. Quyền của bạn đối với thông tin cá nhân</h3>
       <p>Ngoài các quyền tại Điều 12, bạn còn có các quyền sau:</p>
@@ -313,17 +246,15 @@
         <li>Quyền phản đối: quyền phản đối bất cứ lúc nào đối với việc xử lý dựa trên lợi ích hợp pháp</li>
         <li>Quyền rút lại sự đồng ý: bạn có thể rút lại sự đồng ý bất cứ lúc nào, và việc này không ảnh hưởng đến tính hợp pháp của việc xử lý đã thực hiện trước khi rút lại</li>
       </ul>
-      <p>Bạn có thể gửi yêu cầu thực hiện quyền đến địa chỉ liên hệ tại Điều 15, và Đơn vị vận hành sẽ trả lời trong vòng 1 tháng kể từ ngày nhận được yêu cầu. Vì Dịch vụ hoạt động mà không cần đăng ký hay đăng nhập, đối với những thông tin mà Đơn vị vận hành không thể dùng để nhận dạng bạn, việc thực hiện quyền có thể bị hạn chế, trừ khi bạn cung cấp thêm thông tin cần thiết cho việc nhận dạng (Điều 11 GDPR).</p>
+      <p>Bạn có thể thực hiện quyền qua Điều 15. Thông thường chúng tôi trả lời trong một tháng từ khi nhận yêu cầu. Nếu cần gia hạn hợp pháp, chúng tôi thông báo lý do và thời hạn trong tháng đầu. Chỉ yêu cầu thông tin bổ sung tối thiểu để xác minh người yêu cầu. Đánh giá phát âm của vẹt không phải quyết định tự động gây ảnh hưởng pháp lý hoặc tương tự đáng kể đối với con người.</p>
 
       <h3>3. Quyền khiếu nại đến cơ quan giám sát</h3>
       <p>Bạn có thể khiếu nại đến cơ quan giám sát bảo vệ dữ liệu tại nơi bạn cư trú, nơi bạn làm việc hoặc nơi xảy ra hành vi vi phạm. Ví dụ, tại Tây Ban Nha, bạn có thể khiếu nại đến Cơ quan Bảo vệ Dữ liệu Tây Ban Nha (AEPD, www.aepd.es).</p>
 
       <h3>4. Chuyển thông tin ra ngoài Khu vực Kinh tế Châu Âu</h3>
-      <p>Khi chuyển thông tin ra ngoài Khu vực Kinh tế Châu Âu, các biện pháp bảo vệ sau được áp dụng:</p>
-      <ul>
-        <li>Đơn vị vận hành đặt tại Hàn Quốc và máy chủ tại khu vực Seoul: quyết định công nhận mức độ bảo vệ dữ liệu thỏa đáng (adequacy decision) của Ủy ban Châu Âu đối với Hàn Quốc (tháng 12 năm 2021)</li>
-        <li>Các bên nhận ủy thác tại Hoa Kỳ nêu tại Điều 6 (Google LLC, Microsoft Corporation, Amazon Web Services, Inc.): chứng nhận Khung bảo mật dữ liệu EU–Hoa Kỳ (EU-U.S. Data Privacy Framework) của từng bên nhận ủy thác và Điều khoản hợp đồng tiêu chuẩn (SCC) của Ủy ban Châu Âu</li>
-      </ul>
+      <p>Chuyển dữ liệu ra ngoài EEA cần quyết định công nhận mức bảo vệ đầy đủ hoặc biện pháp bảo vệ phù hợp như Điều khoản hợp đồng tiêu chuẩn (SCC) áp dụng cho bên nhận và phạm vi xử lý. Phải kiểm tra phạm vi và hiệu lực của quyết định về Hàn Quốc hoặc việc bên nhận tại Mỹ tham gia Khung bảo vệ dữ liệu (DPF); không tự áp dụng cho mọi nhà cung cấp. Có thể hỏi về biện pháp áp dụng qua Điều 15. Chuyển dữ liệu chịu luật Anh hoặc Thụy Sĩ tuân theo quy định tương ứng.</p>
+      <p>EU tái khẳng định mức bảo vệ đầy đủ của Hàn Quốc ngày 23/7/2026. Với việc chuyển từ Hàn Quốc sang EU/EEA, chúng tôi kiểm tra xem công nhận tương đương có hiệu lực từ 16/9/2025 có áp dụng hay không. Cả hai cơ chế đều không miễn các nghĩa vụ khác như đồng ý, thông báo, bảo mật, lưu giữ và xóa.</p>
+      <p><a href="https://commission.europa.eu/news-and-media/news/commission-finds-republic-korea-continues-provide-adequate-level-protection-personal-data-2026-07-23_en">EU → Korea: 2026-07-23</a> / <a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=371">Korea → EU/EEA: 2025-09-16</a></p>
 
       <h3>5. Trẻ em</h3>
       <p>Độ tuổi 14 tại Điều 8 là tiêu chuẩn của Hàn Quốc và Tây Ban Nha. Nếu độ tuổi do pháp luật của quốc gia nơi bạn cư trú quy định (từ 13 đến 16 tuổi) khác với độ tuổi này, việc xử lý dựa trên sự đồng ý của trẻ em chưa đến độ tuổi đó cần có sự đồng ý của người đại diện theo pháp luật.</p>
@@ -355,8 +286,7 @@
 
     <article>
       <h2>Điều 17. Thay đổi Chính sách quyền riêng tư</h2>
-      <p>Chính sách quyền riêng tư này được áp dụng kể từ ngày có hiệu lực.</p>
-      <p>Chính sách quyền riêng tư có thể được sửa đổi để phản ánh những thay đổi của pháp luật liên quan hoặc của Dịch vụ; khi có thay đổi, chúng tôi sẽ thông báo trên trang này.</p>
+      <p>Chúng tôi giải thích rõ thay đổi quan trọng về mục đích, loại dữ liệu hoặc bên nhận trước khi áp dụng. Nếu xử lý mới cần đồng ý, chúng tôi lấy đồng ý trước. Sửa chính sách không tự mở rộng phạm vi đồng ý trước đó.</p>
     </article>
     <hr>
 
@@ -366,8 +296,7 @@
     </article>
 
     <div class="pub">
-      <p>Công bố ngày 20 tháng 10 năm 2026</p>
-      <p>Có hiệu lực từ ngày 20 tháng 10 năm 2026</p>
+      <p>Dự thảo để rà soát · Chưa ấn định ngày hiệu lực</p>
     </div>
 
     <a href="/vi/" class="back">← Về trang chủ</a>
