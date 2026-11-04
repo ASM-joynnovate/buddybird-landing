@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.3.0...v1.4.0) (2026-11-04)
+
+
+### Features
+
+* **landing:** 최신 앱 화면 캡처와 펫캠·피드 장면 추가 [BB-858] ([#68](https://github.com/ASM-joynnovate/buddybird-landing/issues/68)) ([b704f5b](https://github.com/ASM-joynnovate/buddybird-landing/commit/b704f5bebe4c9ccdf707eca8fd1d5a897be33255))
+
 ## [1.3.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.2.0...v1.3.0) (2026-11-03)
 
 
