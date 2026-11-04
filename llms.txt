@@ -20,9 +20,11 @@ joynnovate. 새 모이통 하드웨어 Bird Buddy 와는 무관한 별개의 서
 ## How it works
 
 1. **Record words** — the owner records the words to teach in their own voice and picks which ones to play.
-2. **Learning session** — the owner picks a duration (40m, 1h 20m, 4h, a custom time, or until they end it). Learning and rest take turns; nature sounds play during rest.
+2. **Learning session** — the owner picks a duration (1h, 8h, a custom time, or until they end it). Learning and rest take turns; nature sounds play during rest.
 3. **Listening** — while the parrot learns, the phone microphone picks up its sounds, and an AI model built by BuddyBird sorts them.
-4. **Reports** — a summary appears when each session ends, and the report shows learning time by day, week and month, time per word, and the parrot's mimicked sounds to replay.
+4. **Petcam** — while away, the owner can watch the parrot through the camera of the phone by the cage from another phone on the same account; learning pauses while they watch.
+5. **Reports** — a summary appears when each session ends, and the report shows learning time by day, week and month, time per word, and the parrot's mimicked sounds to replay.
+6. **Community** — a feed shows other owners' mimicked words and learning milestones, and a leaderboard ranks this month's learning time.
 
 ## Facts
 
