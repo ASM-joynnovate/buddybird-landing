@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.4.0...v1.5.0) (2026-11-04)
+
+
+### Features
+
+* **landing:** 베트남어·힌디어 랜딩에 최신 앱 화면과 펫캠·피드 장면 반영 [BB-858] ([#71](https://github.com/ASM-joynnovate/buddybird-landing/issues/71)) ([ad669d5](https://github.com/ASM-joynnovate/buddybird-landing/commit/ad669d5a0ab856d0a03264a968cd7ccee563f457))
+
 ## [1.4.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.3.0...v1.4.0) (2026-11-04)
 
 
