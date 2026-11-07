@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.5.0...v1.5.1) (2026-11-07)
+
+
+### Bug Fixes
+
+* **seo:** 언어별 랜딩 title을 스토어 앱 이름 형태로 변경 ([#74](https://github.com/ASM-joynnovate/buddybird-landing/issues/74)) ([6fe4beb](https://github.com/ASM-joynnovate/buddybird-landing/commit/6fe4beb66f5ca262713bc8d8c64c413cc9b282f9))
+
 ## [1.5.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.4.0...v1.5.0) (2026-11-04)
 
 
