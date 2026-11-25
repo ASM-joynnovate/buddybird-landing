@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang='ko'>
+<head>
+<meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>BuddyBird community</title>
+<meta name='robots' content='noindex'>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&amp;display=swap'>
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'>
+<link rel='stylesheet' href='/assets/community/style.css'>
+<style>
+/* A: equal-weight cards; desktop shows three at a time, mobile one. */
+.ra,.sa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ra .rv{display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:2px solid var(--border);border-radius:22px;box-shadow:0 4px 0 var(--border);padding:26px 26px 22px}
+.ra .rv figcaption{padding-top:16px;border-top:2px solid var(--s1)}
+.sa .st{flex-direction:column;gap:16px;background:#fff;border:2px solid var(--border);border-radius:22px;box-shadow:0 4px 0 var(--border);padding:12px 12px 20px;transition:transform 60ms,box-shadow 60ms,border-color .2s}
+.sa .st:hover{border-color:var(--border-dark);box-shadow:0 4px 0 var(--border-dark)}
+.sa .st:active{transform:translateY(3px);box-shadow:0 1px 0 var(--border-dark)}
+.sa .well{aspect-ratio:1/1}
+.sa .body{flex:1;padding:0 8px}
+@media (max-width:900px){
+  .ra,.sa{grid-template-columns:1fr;gap:16px}
+  .ra .rv{padding:22px 20px 18px}
+  .sa .well{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+<section class='sec' id='community' aria-label='보호자 리뷰와 버디버드 소식'>
+  <div class='wrap'>
+    <div class='part'>
+      <div class='hd'><h2 data-heading='reviews'>보호자들의 한마디</h2></div>
+      <div class='card-carousel'>
+      <section class='ra review-track' tabindex='0' aria-label='보호자 후기'>
+        <figure class='rv' data-rv='6'></figure>
+        <figure class='rv' data-rv='7'></figure>
+        <figure class='rv' data-rv='9'></figure>
+        <figure class='rv' data-rv='8'></figure>
+        <figure class='rv' data-rv='4'></figure>
+        <figure class='rv' data-rv='3'></figure>
+        <figure class='rv' data-rv='5'></figure>
+      </section>
+      </div>
+    </div>
+    <div class='part'>
+      <div class='hd'><h2 data-heading='news'>버디버드 소식</h2></div>
+      <div class='card-carousel'>
+      <section class='sa story-track' tabindex='0' aria-label='버디버드 소식'>
+        <a class='st' data-story='shorts'></a>
+        <a class='st' data-story='instagram'></a>
+        <a class='st' data-story='blog'></a>
+        <a class='st' data-story='threads'></a>
+      </section>
+      </div>
+    </div>
+  </div>
+</section>
+<script src='/assets/community/a-locales.js'></script>
+<script src='/assets/community/data.js'></script>
+<script>BB.render();</script>
+</body>
+</html>
