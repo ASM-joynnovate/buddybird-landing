@@ -170,3 +170,11 @@ npx qrcode -e H -t png -w 1024 -o assets/qr/buddybird-dl.png "https://buddybird.
 - 작업 PR 제목이 곧 CHANGELOG 항목이다. 저장소 설정에서 squash 커밋 제목은 PR 제목, 본문은 비운다(Settings → General → Pull Requests의 "Pull request title", buddybird-mobile과 같은 설정). release-please는 커밋 본문에서 빈 줄 뒤의 `feat:`·`fix:` 줄을 별도 커밋으로 읽어, 본문이 남으면 같은 변경이 두 번 들어갈 수 있다
 - `dev`에는 squash 머지만 한다. release-please는 커밋을 날짜 역순으로 읽다가 직전 릴리스 커밋에서 멈추는데(googleapis/release-please#2883), merge commit으로 들어온 커밋은 원래 날짜를 가져 릴리스 커밋보다 "과거"로 읽혀 빠질 수 있다. squash 커밋은 머지 시점 날짜를 받아 이 문제가 없다. 이 때문에 release-please를 main이 아니라 dev에서 돌린다
 - `dev` → `main` 배포 PR은 "Create a merge commit"으로 머지한다. squash나 rebase로 머지하면 dev와 main 이력이 갈라진다
+
+## 보호자 후기와 공식 소식
+
+11개 언어 페이지는 `/assets/community/index.html#<locale>`의 같은 출처 프레임을 사용한다. 콘텐츠와 드래그 동작은 `assets/community/data.js`, 번역은 `a-locales.js`, 스타일은 `style.css`에서 관리한다. 페이지 연결과 기존 버튼 스타일은 `site.js`와 `site.css`에 있다. 원문·게시물 출처는 `scripts/community-sources.json`에 보관한다.
+
+소식은 현재 수동 갱신이다. 새 게시물을 반영할 때 원문 링크·번역 제목·이미지를 함께 교체하며, 이미지는 내용 해시가 포함된 새 파일명으로 저장한다. 자동 수집 주기와 방법은 후속 결정 사항이다. HTML의 공용 에셋과 프레임 URL은 기존 배포 스크립트가 내용 해시로 갱신한다.
+
+`node scripts/check-community.cjs`로 경로·콘텐츠·11개 언어를 검사한다. 브라우저 동작 검사는 `scripts/check-community-browser.js`(모션 감소 설정)와 `scripts/check-community-inertia.js`(모션 감소 해제)를 프레임 문서에서 평가한다. 이 검사는 합성 포인터와 제어된 프레임 시간을 사용하므로 실제 마우스/터치 검증도 병행한다.

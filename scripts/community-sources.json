@@ -1,0 +1,170 @@
+{
+  "review-sources.json": {
+    "checkedAt": "2026-11-25",
+    "method": "Official store pages opened and review text verified in browser",
+    "reviews": [
+      {
+        "store": "App Store",
+        "author": "웬디🍀",
+        "displayedDate": "7월 29일",
+        "excerpt": "내 목소리로 가르칠 수 있어서 좋아요.",
+        "url": "https://apps.apple.com/kr/app/6783652711?see-all=reviews&platform=iphone"
+      },
+      {
+        "store": "App Store",
+        "author": "폳폳",
+        "displayedDate": "10월 8일",
+        "excerpt": "앵무새와의 소통에 확실히 도움될 것 같아요 쓰기 편합니다",
+        "url": "https://apps.apple.com/kr/app/6783652711?see-all=reviews&platform=iphone"
+      },
+      {
+        "store": "Google Play",
+        "author": "박정훈",
+        "displayedDate": "2026.10.06",
+        "excerpt": "출근해 있는 동안에도 제 목소리로 녹음한 단어를 앵무새에게 반복해서 들려줄 수 있어서 좋아요!",
+        "url": "https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&hl=ko"
+      },
+      {
+        "store": "Google Play",
+        "author": "이인숙",
+        "displayedDate": "2026.10.07",
+        "excerpt": "전에는 얼마나 가르쳤는지 안 보였는데 리포트 기능이 생겨서 너무 좋아용",
+        "url": "https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&hl=ko"
+      },
+      {
+        "store": "Google Play",
+        "author": "Rich",
+        "displayAuthor": "R***",
+        "language": "en",
+        "displayedDate": "October 4, 2026",
+        "excerpt": "I just started today. it seems like the perfect tool",
+        "translationKo": "오늘 처음 써 봤는데, 딱 필요한 도구인 것 같아요.",
+        "translationNote": "Shows the current locale translation; English retains the exact original.",
+        "url": "https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&hl=en&gl=KR",
+        "checkedAt": "2026-11-25",
+        "identityNote": "Language verified; nationality not inferred."
+      },
+      {
+        "id": 6,
+        "store": "Google Play",
+        "author": "하순미",
+        "displayAuthor": "하**",
+        "displayedDate": "2026.10.07",
+        "excerpt": "2주 정도 틀어놓으니까 말 따라하기 시작하더라구요",
+        "url": "https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&hl=ko&gl=KR",
+        "checkedAt": "2026-11-25",
+        "reviewId": "7d3a8aaf-4792-4c5e-97c5-4eb6d24f486d"
+      },
+      {
+        "id": 7,
+        "store": "App Store",
+        "author": "Bird57qyi",
+        "displayAuthor": "B***",
+        "displayedDate": "2026.07.30",
+        "excerpt": "말을 잘 못했는데 이 앱으로 말이 좀 늘었어요!!",
+        "url": "https://apps.apple.com/kr/app/id6783652711?see-all=reviews&platform=iphone",
+        "checkedAt": "2026-11-25",
+        "reviewId": "14366176754"
+      },
+      {
+        "id": 8,
+        "store": "Google Play",
+        "author": "SB W",
+        "displayAuthor": "S***",
+        "displayedDate": "2026.10.29",
+        "excerpt": "외출 중에 앵무새 상태 볼 수 있어서 좋아요!!!",
+        "url": "https://play.google.com/store/apps/details?id=com.joynnovate.buddybird&hl=ko&gl=KR",
+        "checkedAt": "2026-11-25"
+      },
+      {
+        "id": 9,
+        "store": "App Store",
+        "author": "웬디🍀",
+        "displayAuthor": "웬**",
+        "displayedDate": "2026.07.29",
+        "excerpt": "유튭 반복재생 트는것보다 훨 낫네요~",
+        "url": "https://apps.apple.com/kr/app/id6783652711?see-all=reviews&platform=iphone",
+        "checkedAt": "2026-11-25",
+        "reviewId": "14362401914"
+      }
+    ],
+    "displayPolicy": "Seven verified excerpts translated for the active locale; source names and dates are retained here, not shown on cards.",
+    "selectedAReviewIds": [
+      6,
+      7,
+      9,
+      8,
+      4,
+      3,
+      5
+    ]
+  },
+  "asset-sources.json": [
+    {
+      "file": "assets/instagram.jpg",
+      "sourcePage": "https://www.instagram.com/buddybird.xyz/p/Dfbm8MsAS-7/",
+      "sourceImage": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/887301262_18128458435942126_6066974644947303153_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=aCTegAVDZboQ7kNvwGnsmg6&_nc_oc=AdpzePlDtZQzQwJ2-cqQEticG2XcD3Ila46q3gmiO9ShxUpedir32Jt0MO_9mIgQa8A&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=HTbb1bhb1iFHTjZNUnOkBA&_nc_ss=7b789&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQSZRBUS8qgIk9RNlFpZe7G1tV7wPB1vsKchlwbHKuK6fg&oe=6B0C6F1B",
+      "retrieved": "2026-11-25",
+      "treatment": "JPEG encoding; no crop or graphic edits"
+    },
+    {
+      "file": "assets/blog.jpg",
+      "sourcePage": "https://blog.naver.com/buddybird_official/224432436962",
+      "sourceImage": "https://blogthumb.pstatic.net/MjAyNjEwMDZfMTEg/MDAxNzkxMjE2NzMxNDU3.1QUavPsRSAloHmG_aJu_o-zq17Gn_ZNxCaGx_ggoKhwg.gdv6hswioB3vve4EjDtcHnyEhf-SNyzkuyxwfp_Dmwkg.PNG/01-hero-v2.png?type=w2",
+      "retrieved": "2026-11-25",
+      "treatment": "JPEG encoding; no crop or graphic edits"
+    },
+    {
+      "file": "assets/shorts.jpg",
+      "sourcePage": "https://www.youtube.com/shorts/JdEiMEwzNNQ",
+      "sourceImage": "https://i.ytimg.com/vi/JdEiMEwzNNQ/oar3.jpg?sqp=-oaymwErCM0CEPQDSFqQAgHyq4qpAxoIARUAAIhCyAEB2AEB4gEKCBgQAhgGOAFAAQ==&rs=AOn4CLBITIbKeATMc-3-_lXkCoXPVBFYvA",
+      "retrieved": "2026-11-25",
+      "treatment": "JPEG encoding; no crop or graphic edits"
+    },
+    {
+      "file": "assets/threads.jpg",
+      "sourcePage": "https://www.threads.com/@buddybird.xyz/post/DfqyfwdDz5L",
+      "sourceImage": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/901924726_18129405211942126_2833565865030305545_n.jpg?stp=dst-jpg_e35_p720x720_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTI1NDkwMTI5MjgwOTgwMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMzI4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=zwocKgpeilkQ7kNvwFLbs6g&_nc_oc=AdrUMGM0jF_6pK715CbC4yq3ZKRdCAggDASW3Ybz9kIE9seUkC_S7vbb8mrWG_NK7Jw&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=0gQWYkri5IKit6mVsLPlNQ&_nc_ss=7a30f&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQSqFneaQATryIIM24mzisBO686M1JHlF9PPe1Kxsub_PA&oe=6B0C6C51",
+      "retrieved": "2026-11-25",
+      "treatment": "Original JPEG pixels, no crop or graphic edits; source metadata embedded."
+    }
+  ],
+  "channels": {
+    "checkedAt": "2026-11-25",
+    "youtube": {
+      "url": "https://www.youtube.com/@버디버드BuddyBird",
+      "shortsUrl": "https://www.youtube.com/@버디버드BuddyBird/shorts",
+      "title": "버디버드 BuddyBird",
+      "verification": "Channel describes itself as the official parrot speech training app channel and links to buddybird.xyz, instagram.com/buddybird.xyz, and blog.naver.com/buddybird_official. Verified in live browser.",
+      "exampleShorts": [
+        "https://www.youtube.com/shorts/JdEiMEwzNNQ",
+        "https://www.youtube.com/shorts/p73KcTw9Ea8"
+      ]
+    },
+    "naverBlog": {
+      "url": "https://blog.naver.com/buddybird_official",
+      "title": "버디버드 | 앵무새 말 가르치기",
+      "verification": "Linked as official Korean blog from verified YouTube channel. Live blog profile describes the BuddyBird app and contains introduction, training, usage, and service news categories.",
+      "examplePost": "https://blog.naver.com/buddybird_official/224432436962"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/buddybird.xyz/",
+      "selectedPost": "https://www.instagram.com/buddybird.xyz/p/Dfbm8MsAS-7/",
+      "provenance": "Verified official account post with its downloaded image."
+    },
+    "designReferences": [
+      "https://get.dogo.app/",
+      "https://dogo.app/",
+      "https://finchcare.com/"
+    ],
+    "selectedShorts": "https://www.youtube.com/shorts/JdEiMEwzNNQ",
+    "assetProvenance": "asset-sources.json",
+    "threads": {
+      "url": "https://www.threads.com/@buddybird.xyz",
+      "selectedPost": "https://www.threads.com/@buddybird.xyz/post/DfqyfwdDz5L",
+      "title": "버디버드 당첨자 발표",
+      "displayedDate": "2026-11-13",
+      "verification": "Official account is linked from existing landing footer. Public live Threads profile linked buddybird.xyz and official Instagram; selected post text and image verified 2026-11-25. Announces ten giveaway winners; does not imply the event is still open."
+    }
+  }
+}
