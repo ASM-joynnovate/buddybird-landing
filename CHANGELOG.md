@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.5.1...v1.6.0) (2026-11-26)
+
+### Features
+
+* **landing:** 보호자 후기와 공식 소식 카드 추가 [BB-856] ([#77](https://github.com/ASM-joynnovate/buddybird-landing/issues/77)) ([72be64a](https://github.com/ASM-joynnovate/buddybird-landing/commit/72be64a49ae09c90047e505926232a47010bef3f))
+
 ## [1.5.1](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.5.0...v1.5.1) (2026-11-07)
 
 
