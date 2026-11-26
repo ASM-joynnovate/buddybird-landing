@@ -1,0 +1,101 @@
+/* Isolated community section: existing landing typography and colors. */
+:root{--primary:#FF9600;--primary-shadow:#E07F00;--ink:#3C3C3C;--on-color:#262626;--muted:#6B6B6B;--s1:#F7F7F7;--border:#E5E5E5;--border-dark:#D4D4D4;--sky:#FFF4E3;--tint:#FFE9CC;--well:#F3ECE1;--link:#8A4B00;--font:Nunito,'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--primary) var(--s1)}
+::selection{background:#FFC800;color:var(--ink)}
+body{margin:0;font-family:var(--font);font-weight:700;color:var(--ink);background:var(--sky);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #1CB0F6;outline-offset:3px;border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* section frame */
+.sec{padding:clamp(56px,7vw,104px) 0}
+.part+.part{margin-top:clamp(64px,8vw,104px)}
+.hd{margin:0 0 clamp(24px,3vw,36px)}
+.hd h2{font-size:clamp(28px,3.4vw,42px);line-height:1.2;font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hd p{margin:10px 0 0;color:var(--muted);font-size:17px;line-height:1.6}
+
+/* store reviews */
+.rv{margin:0}
+.rv blockquote{margin:0}
+.rv p{margin:0;font-size:18px;font-weight:800;line-height:1.6;letter-spacing:-.005em}
+.rv figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:16px;font-size:14px;color:var(--muted)}
+.rv .who{color:var(--ink);font-weight:900}
+.store{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff;border:2px solid var(--border);color:var(--ink);font-size:12.5px;font-weight:800}
+.store svg{width:14px;height:14px}
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:24px 0 0;font-size:13.5px;color:var(--muted)}
+.src a{font-weight:800;color:var(--ink)}
+
+/* channel stories */
+.st{display:flex;min-width:0;color:var(--ink);text-decoration:none;border-radius:20px}
+.well{position:relative;display:block;overflow:hidden;background:var(--well);border-radius:14px}
+.well img{width:100%;height:100%;object-fit:contain}
+.playmark{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(38,38,38,.84);color:#fff;display:grid;place-items:center}
+.playmark svg{width:17px;height:17px;margin-left:2px}
+.body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.from{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--muted)}
+.title{font-size:19px;font-weight:900;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
+.text{font-size:15px;line-height:1.6;color:var(--muted)}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;font-size:14px;font-weight:800;color:var(--link)}
+.st:hover .title{text-decoration:underline;text-decoration-thickness:2px}
+
+@media (max-width:640px){.hd p{font-size:16px}.rv p{font-size:17px}.title{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Native mobile swipe lanes; all cards remain present and keyboard reachable. */
+.swipe-nav{display:none}
+.community-page .rv p,.community-page .title,.community-page .text{overflow-wrap:anywhere;word-break:normal}
+@media (min-width:641px){
+  .community-page .sec .review-track,.community-page .sec .story-track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 136px)/3);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 12px;scrollbar-width:none}
+  .community-page .sec .review-track::-webkit-scrollbar,.community-page .sec .story-track::-webkit-scrollbar{display:none}
+  .community-page .sec .review-track > .rv,.community-page .sec .story-track > .st{min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+}
+@media (min-width:641px) and (max-width:900px){
+  .community-page .sec .review-track,.community-page .sec .story-track{grid-auto-columns:calc((100% - 116px)/2)}
+}
+@media (max-width:640px){
+  .community-page .swipe-nav{display:none}
+  .sec .review-track,.sec .story-track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc(100% - 28px);gap:12px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;padding:4px 2px 12px;border:0;scrollbar-width:none}
+  .sec .review-track::-webkit-scrollbar,.sec .story-track::-webkit-scrollbar{display:none}
+  .sec .review-track > .rv,.sec .rc.review-track > .rv{grid-row:auto;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:24px 20px;border:2px solid var(--border);border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--border);scroll-snap-align:start;scroll-snap-stop:always}
+  .sec .review-track .rv p{font-size:18px;line-height:1.6;overflow-wrap:anywhere;word-break:normal}
+  .sec .review-track .rv blockquote::before{display:none}
+  .sec .review-track .rv figcaption{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);font-size:13px}
+  .sec .story-track > .st{grid-row:auto;display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0;padding:12px 12px 20px;border:2px solid var(--border);border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--border);scroll-snap-align:start;scroll-snap-stop:always}
+  .sec .story-track .st .well{width:100%;height:240px;aspect-ratio:auto;margin:0;flex:none;border-radius:14px}
+  .sec .story-track .st .body{flex:1;align-self:stretch;padding:0 6px}
+  .sec .story-track .st .title{font-size:19px;line-height:1.4}
+  .sec .story-track .st .go{margin-top:auto}
+  .swipe-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--muted);font-size:12px}
+  .swipe-nav .dots{display:flex;gap:0}
+  .swipe-nav button{display:grid;place-items:center;width:36px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+  .swipe-nav button::before{content:'';width:7px;height:7px;border-radius:50%;background:#AFAFAF}
+  .swipe-nav button[aria-current=true]::before{width:22px;border-radius:5px;background:#8A4B00}
+  .src{margin-top:12px}
+}
+
+.store,.st{position:relative}
+.store{text-decoration:none}
+.sec .rv .translation,.sec .review-track .rv .translation{margin-top:12px;font-size:14px;line-height:1.6;font-weight:700;color:var(--muted)}
+
+/* Pin authors to the card bottom; cap review excerpts at three lines. */
+.community-page .sec .review-track > .rv{justify-content:space-between;padding:22px 24px 20px}
+.community-page .sec .review-track .rv p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.community-page .sec .review-track .rv figcaption{margin-top:16px;padding-top:12px}
+@media(max-width:640px){.community-page .sec .review-track > .rv{padding:20px}}
+.community-page .sec .story-track > .st{padding:8px 8px 16px;gap:12px}
+
+/* Keep neighbors visible on both ends; keyboard and native touch scrolling remain. */
+.community-page .sec .review-track,.community-page .sec .story-track{--edge-fade:48px;scroll-padding-inline:50px;scroll-snap-type:none;scroll-behavior:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--edge-fade),#000 calc(100% - var(--edge-fade)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--edge-fade),#000 calc(100% - var(--edge-fade)),transparent)}
+@media(max-width:640px){
+  .community-page .sec .review-track,.community-page .sec .story-track{--edge-fade:36px;grid-auto-columns:calc(100% - 72px);scroll-padding-inline:38px}
+}
+@media(hover:hover) and (pointer:fine){
+  .community-page .sec .review-track,.community-page .sec .story-track{cursor:grab;user-select:none}
+  .community-page .sec .story-track .st{cursor:grab}
+}
+.community-page .sec .is-dragging,.community-page .sec .is-dragging .st{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
