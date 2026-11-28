@@ -17,7 +17,7 @@ BuddyBird 랜딩페이지 (DotComponents 기반).
 - `hi/` — 힌디어 랜딩과 `privacy/`, `terms/`, `support/`. 랜딩은 `th/`, 문서는 `ko/`의 틀을 바탕으로 했다
 - `vi/` — 베트남어 랜딩과 `privacy/`, `terms/`, `support/`. `es/`의 틀을 바탕으로 했다. 베트남어 성조 부호는 Nunito(Google Fonts)가 그리므로 글꼴 서브셋이 따로 없다
 - 개인정보 처리방침·이용약관은 한국어판이 원본이다. 각 언어판의 마지막 조항(언어)에 "번역본과 다르면 한국어판이 우선한다"고 적어 두었으니, 한국어판을 고치면 다른 언어판도 함께 고친다
-- 언어 없는 `/privacy/`, `/terms/`, `/support/` — 파일은 없다. CloudFront 가 없는 경로에 루트 `index.html`을 돌려주므로, 라우터가 경로를 보고 방문자 언어의 같은 문서(`/ja/privacy/` 등)로 보낸다
+- 언어 없는 `/privacy/`, `/terms/`, `/support/` — 파일은 없다. Worker가 없는 경로에 루트 `index.html`을 돌려주므로, 라우터가 경로를 보고 방문자 언어의 같은 문서(`/ja/privacy/` 등)로 보낸다
 - `dl/` — 스토어 진입점. 아래 "스토어 링크와 QR" 참고
 
 ### 에셋
@@ -143,17 +143,18 @@ npx qrcode -e H -t png -w 1024 -o assets/qr/buddybird-dl.png "https://buddybird.
 
 ## 배포
 
-`main`에 머지되면 GitHub Actions(`.github/workflows/deploy.yml`)가 AWS S3로 파일을 sync하고 CloudFront 캐시를 무효화한다. 도메인 `buddybird.xyz`는 Cloudflare DNS(CNAME, DNS-only)로 CloudFront에 붙는다.
+`main`에 머지되면 GitHub Actions(`.github/workflows/deploy.yml`)가 서빙 대상 파일을 `worker/dist`에 복사하고 `wrangler deploy`로 Cloudflare Workers Static Assets에 배포한다. 도메인 `buddybird.xyz`, `www.buddybird.xyz`는 Worker의 Custom Domain이다.
 
 작업 브랜치에서 `dev`로 PR을 올려 머지하고, 배포할 때 `dev` → `main` PR을 머지하면 main push로 배포가 돈다.
 
-- S3 sync는 allowlist 방식이다. `--exclude "*"`로 전부 막고 서빙 대상만 `--include`로 열기 때문에, 새 서빙 경로를 만들면 `deploy.yml`의 목록에 같이 추가해야 한다. 빼먹으면 배포는 성공하고 그 경로만 404가 된다. `--delete`도 이 필터 안에서만 동작해, `.well-known`이나 사이트 소유확인 파일처럼 레포 밖에서 올린 오브젝트는 지우지 않는다
+- 서빙 대상은 allowlist 방식이다. `deploy.yml`의 복사 목록에 있는 파일만 배포되므로, 새 서빙 경로를 만들면 목록에 함께 추가해야 한다. 빼먹으면 배포는 성공하고 그 경로만 404가 된다. 배포한 버전에 없는 파일은 서빙되지 않으므로, 사이트 소유확인 파일도 저장소에 넣고 목록에 추가한다
 - 캐시: `assets/`는 브라우저에 1년 캐시(immutable)한다. 배포 직전 `scripts/stamp-assets.py`가 HTML의 `/assets/…` 참조에 내용 해시(`?v=…`)를 붙여, 파일이 바뀌면 URL도 바뀐다. 이 스크립트는 HTML을 직접 고치므로 로컬에서 돌렸다면 `git checkout -- '*.html'`로 되돌린다
-- HTML 등 나머지는 브라우저가 매번 확인하고(`max-age=0`), CloudFront 엣지는 1년 보관한다(`s-maxage`). 배포 때 무효화(`/*`)로 엣지를 비운다
-- `og-image*.png`, `icons/app-icon.png`는 외부(SNS·검색)에 절대 URL로 노출돼 해시를 붙일 수 없으므로 HTML과 같은 규칙이다. `assets/` 파일을 HTML이 아닌 곳에서 절대 URL로 새로 쓰게 되면 `deploy.yml`의 두 sync 목록에 같이 옮긴다
-- 인증은 OIDC로 aws-infra가 만든 사이트 배포 역할을 assume한다(장기 키 없음). 사이트 신뢰 정책 sub이 `ref:refs/heads/main`이라 배포 job에는 `environment:`를 붙이지 않는다.
-- 인프라 식별자는 repo secrets로 주입한다(Settings → Secrets and variables → Actions → Secrets): `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET`, `SITE_DISTRIBUTION_ID`. 이 저장소는 public이고 aws-infra는 private이라 계정 정보를 코드·로그에 남기지 않는다.
-- 인프라 정의(S3·CloudFront·OIDC 역할)는 사내 `aws-infra`의 `buddybird-app`(Pulumi)에 있다. 리전 `ap-northeast-2`.
+- HTML 등 나머지는 브라우저가 매번 확인한다(`max-age=0`). 배포하면 새 버전의 파일이 바로 서빙되므로 캐시를 따로 비우지 않는다
+- `og-image*.png`, `icons/app-icon.png`는 외부(SNS·검색)에 절대 URL로 노출돼 해시를 붙일 수 없으므로 HTML과 같은 규칙이다. `assets/` 파일을 HTML이 아닌 곳에서 절대 URL로 새로 쓰게 되면 `worker/src/site.ts`의 `isImmutable`에 함께 추가한다
+- 인증은 Cloudflare API 토큰을 사용한다. 배포 job은 `main` 브랜치의 실행에서만 동작한다(`deploy.yml`의 `if: github.ref == 'refs/heads/main'`).
+- 토큰, 계정 ID는 repo secrets로 주입한다(Settings → Secrets and variables → Actions → Secrets): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. 계정 정보를 코드, 로그에 남기지 않는다.
+- 토큰 권한은 Workers product 범위의 `Editor`, zone `buddybird.xyz`의 `Workers Routes Write`다. Custom Domain 등록이 Worker 단위 권한을 지원하지 않아 Workers 권한은 계정의 모든 Worker에 적용된다. Worker를 처음 만드는 배포에만 Workers product 범위의 `Admin`이 필요하다.
+- 요청 처리 코드는 `worker/src`, Worker 설정은 `worker/wrangler.jsonc`에 있다. `http` 요청은 `https`로, `www.` 호스트는 루트 도메인으로 301 redirect하고, `/`로 끝나거나 확장자가 없는 경로에는 `index.html`을 붙인다. 코드를 수정하면 `worker/`에서 `npm ci`, `npm test`를 실행한다.
 
 ### 버전과 릴리스
 

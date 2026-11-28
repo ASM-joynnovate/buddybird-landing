@@ -6,7 +6,7 @@ assets/ 는 브라우저에 1년(immutable) 캐시시키므로, 파일 내용이
 CI 작업 디렉터리에서만 실행하고 결과는 커밋하지 않는다(로컬에서 돌렸다면 git checkout 으로 되돌린다).
 
 - 대상: 따옴표·괄호·= 바로 뒤에 오는 루트 상대 경로 "/assets/..." (src, href, data-src, CSS url(), JS 문자열)
-- 제외: https://buddybird.xyz/assets/... 같은 절대 URL(og:image 등). 이 파일들은 짧은 캐시로 올린다
+- 제외: https://buddybird.xyz/assets/... 같은 절대 URL(og:image 등). 이 파일들은 짧은 캐시로 응답한다
 """
 import hashlib
 import re
