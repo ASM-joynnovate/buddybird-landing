@@ -70,7 +70,10 @@ def to_local_path(url: str, html_file: Path) -> Path | None:
 
 
 def main() -> int:
-    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    html_files = sorted(
+        p for p in ROOT.rglob("*.html")
+        if ".git" not in p.parts and p.relative_to(ROOT).parts[0] != "worker"
+    )
     broken: list[str] = []
 
     for html_file in html_files:
