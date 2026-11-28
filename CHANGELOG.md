@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.6.0...v1.7.0) (2026-11-28)
+
+
+### Features
+
+* 랜딩 배포를 Cloudflare Workers로 이전 ([#80](https://github.com/ASM-joynnovate/buddybird-landing/issues/80)) ([146deb8](https://github.com/ASM-joynnovate/buddybird-landing/commit/146deb889a49f20cd66b6e29bce12a39c52cd10e))
+
 ## [1.6.0](https://github.com/ASM-joynnovate/buddybird-landing/compare/v1.5.1...v1.6.0) (2026-11-26)
 
 ### Features
