@@ -33,7 +33,7 @@
 <script>
 (function () {
   // 목적지 언어(ko/en/ja/ru/es/zh-tw/zh-cn/th/bn/hi/vi)를 정해 해시·쿼리를 보존하며 이동한다.
-  // 언어 없는 /privacy·/terms·/support 는 버킷에 파일이 없어 CloudFront 가 이 라우터를 대신 돌려주므로,
+  // 언어 없는 /privacy·/terms·/support 는 파일이 없어 Worker 가 이 라우터를 대신 돌려주므로,
   // 경로를 보고 같은 문서의 언어판(/ko/privacy/ 등)으로 보낸다. 그 밖의 경로는 언어별 첫 화면으로 간다.
   var page = location.pathname.replace(/^\/+|\/+$/g, '');
   if (['privacy', 'terms', 'support'].indexOf(page) === -1) page = '';

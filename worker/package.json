@@ -1,0 +1,13 @@
+{
+	"name": "jn-buddybird-landing-worker",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"test": "node --test"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261125.1",
+		"typescript": "^7.0.2",
+		"wrangler": "^4.168.0"
+	}
+}
